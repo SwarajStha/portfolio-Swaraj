@@ -29,10 +29,10 @@ const Header = () => {
 
     const navLinks = [
         { id: "homepage", name: "Home", icon: AiOutlineHome },
-        { id: "education", name: "Education", icon: PiGraduationCap },
         { id: "experience", name: "Experience", icon: BsBriefcase },
         { id: "projects", name: "Projects", icon: GrProjects },
         { id: "technologies", name: "Technologies", icon: FaCode },
+        { id: "education", name: "Education", icon: PiGraduationCap },
         { id: "photography", name: "Photography", icon: ImCamera },
         { id: "about", name: "About", icon: BsPerson },
     ];

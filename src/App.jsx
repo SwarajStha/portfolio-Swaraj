@@ -17,11 +17,12 @@ function App() {
         alt="Background"
       />
       <Header />
+      {/* Order: who I am, what I do now, the work, how I build, background, then contact */}
       <Homepage />
-      <Education />
       <Experience />
       <Projects />
       <Technologies />
+      <Education />
       <Photography />
       <Contact />
     </div>

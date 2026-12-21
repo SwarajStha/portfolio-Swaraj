@@ -1,4 +1,12 @@
-const ProjectItem = ({ title, img, tech, category, onSelect, onShowFeatured }) => {
+// Status shown in the card footer: real project state, never a build badge
+const STATUS = {
+  "complete": { label: "Complete", dot: "bg-cyan-400", text: "text-cyan-300" },
+  "in-progress": { label: "In progress", dot: "bg-amber-400", text: "text-amber-300" },
+  "ongoing": { label: "Ongoing", dot: "bg-green-400", text: "text-green-300" },
+};
+
+const ProjectItem = ({ title, img, tech, category, period, status, onSelect, onShowFeatured }) => {
+  const state = STATUS[status];
   return (
     <div
       onClick={onSelect}
@@ -66,13 +74,17 @@ const ProjectItem = ({ title, img, tech, category, onSelect, onShowFeatured }) =
           </div>
         </div>
 
-        <div className="pt-3 border-t border-gray-800 flex justify-between items-center text-xs font-mono">
-          <span className="text-gray-500">Last commit: <span className="text-gray-300">2 days ago</span></span>
-          <span className="text-green-500 flex items-center gap-1">
-            <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
-            Passing
-          </span>
-        </div>
+        {(period || state) && (
+          <div className="pt-3 border-t border-gray-800 flex justify-between items-center gap-3 text-xs font-mono">
+            <span className="text-gray-300">{period}</span>
+            {state && (
+              <span className={`flex items-center gap-1.5 ${state.text}`}>
+                <span className={`h-1.5 w-1.5 rounded-full ${state.dot}`} aria-hidden="true"></span>
+                {state.label}
+              </span>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -11,12 +11,7 @@ A single-page portfolio built with React, Vite and Tailwind CSS. Each section bo
 ## Sections
 
 ### Home
-Name, an animated "I'm a …" tagline, LinkedIn and GitHub links, and a **Resume** button that downloads [`public/Resume.pdf`](public/Resume.pdf).
-
-### Education
-One card per school (TUM, Saint Mary's University, Rato Bangala School). **View Details** opens a window with coursework, awards and scholarships.
-
-![Education section](docs/screenshots/education.jpg)
+Name, one line on what I do (role, degree, current job, location), a **View projects** button, a **Download CV** button for [`public/Resume.pdf`](public/Resume.pdf), and LinkedIn and GitHub links. Sections follow in this order: Experience, Projects, Technologies, Education, Photography, About.
 
 ### Experience
 A timeline drawn as a real `git log --graph`. Each role is a "commit" card with a hash, a branch and an `[ACTIVE]` or `[STABLE]` tag. Jobs sit on `main` (on the right, with the current role as `HEAD`); university roles live on `feature/…` branches (on the left) that fork off `main` and merge back when the last role on them ends, with parallel branches in their own coloured lanes. Clicking a card opens the full role description.
@@ -31,6 +26,7 @@ A timeline drawn as a real `git log --graph`. Each role is a "commit" card with 
 
   Screens advance on their own (pausing on hover); use the dots, the arrows or the edges of the screen to move through them.
 - **Project grid:** filter it with `ls --all`, `--ai`, `--web`, `--mobile`, `--xr`, `--data` or `--desktop`. A project can belong to more than one filter. Featured projects carry a **★ featured** badge that jumps to them in the showcase.
+- **Project cards** show when the work happened and its real status (Complete, In progress, Ongoing).
 - **Project details:** clicking a project opens a VS Code-style window with a README-style write-up, screenshots and links.
 
 ![Projects section](docs/screenshots/projects.jpg)
@@ -43,6 +39,11 @@ A timeline drawn as a real `git log --graph`. Each role is a "commit" card with 
 A terminal that lists skills in groups with `ls -l`. It starts **collapsed**: use the **click to expand** button at the bottom (or the yellow window button, or anywhere in the terminal), then click any entry to see a proficiency bar and description. On desktop the window can be dragged by its title bar and snaps back when released.
 
 ![Technologies section](docs/screenshots/technologies.jpg)
+
+### Education
+One card per school (TUM, Saint Mary's University, Rato Bangala School). **View Details** opens a window with coursework, awards and scholarships.
+
+![Education section](docs/screenshots/education.jpg)
 
 ### Photography
 Two terminal-style cards linking to external photography portfolios on Scop.io and Wix.

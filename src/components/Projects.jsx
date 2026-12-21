@@ -14,9 +14,15 @@ import FeaturedShowcase from "./showcase/FeaturedShowcase";
 //               (laptop: `path` is shown in the browser's address bar)
 //   host/tabTitle (laptop only): address-bar host and browser tab title
 //   path, status ("ACTIVE" | "COMPLETE"), statusNote, logs: terminal panel
+//
+// Every project also has (shown in the grid card's footer; keep them factual):
+//   period: when the work happened, e.g. "May – Jul 2026" or "Since Jan 2024"
+//   status: "complete" | "in-progress" | "ongoing"
 const projectData = [
   {
     id: "proj1",
+    period: "Since Jun 2025",
+    status: "in-progress",
     title: "CourseNotes",
     category: "mobile",
     img: "/images/KotlinApp.jpg",
@@ -93,6 +99,8 @@ The core of the application is built around the Android Jetpack architecture com
   },
   {
     id: "proj_virtually_done",
+    period: "Since Oct 2026",
+    status: "in-progress",
     title: "The Tipping Point: VR Climate Dilemma",
     category: ["xr"],
     img: "/images/VirtuallyDone/still-3.jpg",
@@ -173,6 +181,8 @@ I led the Unity development as the lead developer, owning the main scene and the
   },
   {
     id: "proj_gtmagent",
+    period: "May – Jul 2026",
+    status: "complete",
     title: "GTMAgent: AI Lead-Generation Pipeline",
     category: ["ai", "web"],
     img: "/images/GTMAgent(1).png",
@@ -249,6 +259,8 @@ The LLM only extracts and drafts; embeddings, rules and a trained ranker keep ev
   },
   {
     id: "proj_kplanar",
+    period: "Nov 2025",
+    status: "complete",
     title: "K-Planar Graph Minimizer",
     category: "data",
     img: "/images/K-Planar.png",
@@ -291,6 +303,8 @@ The project aims to integrate Reinforcement Learning (RL) models to optimize nod
   },
   {
     id: "proj_invest_ai",
+    period: "Oct 2025 – Feb 2026",
+    status: "complete",
     title: "Investing with AI (using Qwen3)",
     category: ["data", "ai"],
     img: "/images/CampusChallenge_LLM(0).png",
@@ -461,6 +475,8 @@ The framework establishes foundation for advanced quantitative finance research:
   },
   {
     id: "proj5",
+    period: "Jan 2026",
+    status: "complete",
     title: "PROMPTIST Reproduction",
     category: ["desktop", "ai"],
     img: "/images/PROMPTIST(1).png",
@@ -537,6 +553,8 @@ The framework establishes foundation for advanced quantitative finance research:
   },
   {
     id: "proj2",
+    period: "Feb 2022",
+    status: "complete",
     title: "Online Class Face-Tracker",
     category: "data",
     img: "/images/face(1).png",
@@ -575,6 +593,8 @@ Built when online learning became the norm, this "Online Class Face-Tracker" act
   },
   {
     id: "proj3",
+    period: "Since Jan 2024",
+    status: "ongoing",
     title: "Personal Portfolio",
     category: "web",
     img: "/images/portfolio-Swaraj.png",
@@ -700,6 +720,8 @@ const Projects = () => {
                     img={project.img}
                     tech={project.tech} // Pass tech for metadata
                     category={project.category}
+                    period={project.period}
+                    status={project.status}
                     onSelect={() => handleOpenModal(project)}
                     onShowFeatured={project.showcase ? () => showInShowcase(project.id) : undefined}
                   />
