@@ -68,7 +68,9 @@ const Contact = () => {
                 <div className="bg-gray-900 border-x border-b border-black rounded-b-lg p-1 shadow-2xl">
                   <div className="relative w-full h-auto overflow-hidden rounded">
                     <img
-                      src="images/Profile.jpg"
+                      loading="lazy"
+                      decoding="async"
+                      src="images/Profile.webp"
                       alt="Profile"
                       className="w-full h-auto object-contain"
                       draggable="false" // Prevent native drag

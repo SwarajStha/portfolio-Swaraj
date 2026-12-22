@@ -25,13 +25,13 @@ const projectData = [
     status: "in-progress",
     title: "CourseNotes",
     category: "mobile",
-    img: "/images/KotlinApp.jpg",
+    img: "/images/KotlinApp.webp",
     layout: "portrait-4",
     images: [
-      "/images/Class_Scheduler(0).png",
-      "/images/Class_Scheduler(2).png",
-      "/images/Class_Scheduler(3).png",
-      "/images/Class_Scheduler(5).png",
+      "/images/Class_Scheduler(0).webp",
+      "/images/Class_Scheduler(2).webp",
+      "/images/Class_Scheduler(3).webp",
+      "/images/Class_Scheduler(5).webp",
     ],
     description: `The CourseNotes project is a native Android application designed as a comprehensive academic organizer for students. By integrating course scheduling, note-taking with photo capabilities, and a filterable image gallery, it serves as an all-in-one digital companion for managing university or college coursework.
 
@@ -71,16 +71,16 @@ The core of the application is built around the Android Jetpack architecture com
       label: "coursenotes.apk",
       order: 1,
       screens: [
-        "/images/Class_Scheduler(0).png",
-        "/images/Class_Scheduler(1).png",
-        "/images/Class_Scheduler(2).png",
-        "/images/Class_Scheduler(3).png",
-        "/images/Class_Scheduler(4).png",
-        "/images/Class_Scheduler(5).png",
-        "/images/Class_Scheduler(6).png",
-        "/images/Class_Scheduler(7).png",
-        "/images/Class_Scheduler(8).png",
-        "/images/Class_Scheduler.png",
+        "/images/Class_Scheduler(0).webp",
+        "/images/Class_Scheduler(1).webp",
+        "/images/Class_Scheduler(2).webp",
+        "/images/Class_Scheduler(3).webp",
+        "/images/Class_Scheduler(4).webp",
+        "/images/Class_Scheduler(5).webp",
+        "/images/Class_Scheduler(6).webp",
+        "/images/Class_Scheduler(7).webp",
+        "/images/Class_Scheduler(8).webp",
+        "/images/Class_Scheduler.webp",
       ],
       path: "~/projects/coursenotes",
       status: "ACTIVE",
@@ -103,11 +103,11 @@ The core of the application is built around the Android Jetpack architecture com
     status: "in-progress",
     title: "The Tipping Point: VR Climate Dilemma",
     category: ["xr"],
-    img: "/images/VirtuallyDone/still-3.jpg",
+    img: "/images/VirtuallyDone/still-3.webp",
     images: [
-      "/images/VirtuallyDone/still-3.jpg",
-      "/images/VirtuallyDone/still-2.jpg",
-      "/images/VirtuallyDone/poster.jpg",
+      "/images/VirtuallyDone/still-3.webp",
+      "/images/VirtuallyDone/still-2.webp",
+      "/images/VirtuallyDone/poster.webp",
     ],
     description: `*A 15-minute VR dilemma: your own target versus the one everyone shares.*
 
@@ -162,9 +162,9 @@ I led the Unity development as the lead developer, owning the main scene and the
       order: 3,
       screens: [
         // Highlight clip (escape-ending playthrough, muted loop), then stills
-        { src: "/images/VirtuallyDone/poster.jpg", video: "/videos/virtually-done-highlights.mp4", label: "Playthrough" },
-        { src: "/images/VirtuallyDone/still-2.jpg", label: "Decide" },
-        { src: "/images/VirtuallyDone/still-3.jpg", label: "Escape ending" },
+        { src: "/images/VirtuallyDone/poster.webp", video: "/videos/virtually-done-highlights.mp4", label: "Playthrough" },
+        { src: "/images/VirtuallyDone/still-2.webp", label: "Decide" },
+        { src: "/images/VirtuallyDone/still-3.webp", label: "Escape ending" },
       ],
       path: "~/projects/virtually-done",
       status: "ACTIVE",
@@ -185,11 +185,11 @@ I led the Unity development as the lead developer, owning the main scene and the
     status: "complete",
     title: "GTMAgent: AI Lead-Generation Pipeline",
     category: ["ai", "web"],
-    img: "/images/GTMAgent(1).png",
+    img: "/images/GTMAgent(1).webp",
     images: [
-      "/images/GTMAgent(1).png",
-      "/images/GTMAgent(2).png",
-      "/images/GTMAgent(3).png",
+      "/images/GTMAgent(1).webp",
+      "/images/GTMAgent(2).webp",
+      "/images/GTMAgent(3).webp",
     ],
     description: `GTMAgent is a B2B lead-generation pipeline for the EU construction-tech sector, built as a 7-person team project for the TUM course Foundations and Application of Generative AI (May – July 2026). I led the team as project lead. The system matches live EU public tenders to the companies most likely to win them and drafts evidence-grounded outreach emails for both sides of the deal.
 
@@ -237,11 +237,11 @@ The LLM only extracts and drafts; embeddings, rules and a trained ranker keep ev
       host: "localhost:5173",
       tabTitle: "GTM Agent",
       screens: [
-        { src: "/images/GTMAgent(1).png", label: "Command", path: "/" },
-        { src: "/images/GTMAgent(4).png", label: "Tenders", path: "/tenders" },
-        { src: "/images/GTMAgent(2).png", label: "Matches", path: "/matches" },
-        { src: "/images/GTMAgent(5).png", label: "Emails", path: "/emails" },
-        { src: "/images/GTMAgent(3).png", label: "Agent", path: "/agent" },
+        { src: "/images/GTMAgent(1).webp", label: "Command", path: "/" },
+        { src: "/images/GTMAgent(4).webp", label: "Tenders", path: "/tenders" },
+        { src: "/images/GTMAgent(2).webp", label: "Matches", path: "/matches" },
+        { src: "/images/GTMAgent(5).webp", label: "Emails", path: "/emails" },
+        { src: "/images/GTMAgent(3).webp", label: "Agent", path: "/agent" },
       ],
       path: "~/projects/gtmagent",
       status: "COMPLETE",
@@ -263,10 +263,10 @@ The LLM only extracts and drafts; embeddings, rules and a trained ranker keep ev
     status: "complete",
     title: "K-Planar Graph Minimizer",
     category: "data",
-    img: "/images/K-Planar.png",
+    img: "/images/K-Planar.webp",
     images: [
-      "/images/K-Planar.png",
-      "/images/K-Planar(2).png",
+      "/images/K-Planar.webp",
+      "/images/K-Planar(2).webp",
     ],
     description: `This project, developed for the TOMFoolery Hackathon, focuses on the algorithmic challenge of minimizing the maximum number of crossings per edge (the k in k-plane drawings) to create clearer, more readable graph visualizations.
 
@@ -307,11 +307,11 @@ The project aims to integrate Reinforcement Learning (RL) models to optimize nod
     status: "complete",
     title: "Investing with AI (using Qwen3)",
     category: ["data", "ai"],
-    img: "/images/CampusChallenge_LLM(0).png",
+    img: "/images/CampusChallenge_LLM(0).webp",
     images: [
-      "/images/CampusChallenge_LLM(0).png",
-      "/images/CampusChallenge_LLM(2).png",
-      "/images/CampusChallenge_LLM(3).png",
+      "/images/CampusChallenge_LLM(0).webp",
+      "/images/CampusChallenge_LLM(2).webp",
+      "/images/CampusChallenge_LLM(3).webp",
     ],
     description: `
 This project, developed for the Campus Challenge - Successful Investing with AI and Large Language Models, evaluates whether LLM-generated sentiment scores from financial news can predict stock returns and generate statistically significant alpha after controlling for established risk factors.
@@ -479,9 +479,9 @@ The framework establishes foundation for advanced quantitative finance research:
     status: "complete",
     title: "PROMPTIST Reproduction",
     category: ["desktop", "ai"],
-    img: "/images/PROMPTIST(1).png",
+    img: "/images/PROMPTIST(1).webp",
     images: [
-      "/images/PROMPTIST(1).png",
+      "/images/PROMPTIST(1).webp",
       "/images/PROMPTIST(2).png",
     ],
     description: `The Promptist Reproduction project is a machine learning application that successfully replicates Microsoft Research's **Promptist** model—a reinforcement learning-based prompt optimizer—on consumer-grade hardware with significant VRAM constraints. This project demonstrates advanced optimization techniques for running large language models and diffusion models sequentially on limited GPU memory.
@@ -557,11 +557,11 @@ The framework establishes foundation for advanced quantitative finance research:
     status: "complete",
     title: "Online Class Face-Tracker",
     category: "data",
-    img: "/images/face(1).png",
+    img: "/images/face(1).webp",
     images: [
-      "/images/face(1).png",
-      "/images/face(2).png",
-      "/images/face(3).png",
+      "/images/face(1).webp",
+      "/images/face(2).webp",
+      "/images/face(3).webp",
     ],
     description: `FaceTrack is a Python computer-vision tool that estimates how attentive a student is during an online class or video call. It runs alongside any video-call software, tracks the user's face through the webcam, and reports an attentiveness score when the session ends.
 
@@ -597,11 +597,11 @@ Built when online learning became the norm, this "Online Class Face-Tracker" act
     status: "ongoing",
     title: "Personal Portfolio",
     category: "web",
-    img: "/images/portfolio-Swaraj.png",
+    img: "/images/portfolio-Swaraj.webp",
     images: [
-      "/images/portfolio-Swaraj.png",
-      "/images/portfolio-Swaraj(2).png",
-      "/images/portfolio-Swaraj(3).png",
+      "/images/portfolio-Swaraj.webp",
+      "/images/portfolio-Swaraj(2).webp",
+      "/images/portfolio-Swaraj(3).webp",
     ],
     description: `This interactive developer portfolio serves as a central hub for my professional identity, uniquely designed to mimic a sophisticated command-line interface while maintaining modern web standards. It balances a distinct "hacker" aesthetic with intuitive UX patterns.
 

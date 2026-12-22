@@ -22,7 +22,7 @@ const techSections = [
     technologies: [
       {
         name: "Python",
-        icon: "/images/Python.png",
+        icon: "/images/Python.webp",
         description: "Versatile for backend and data science.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(255,212,59,0.7)]",
         proficiency: 90,
@@ -30,7 +30,7 @@ const techSections = [
       },
       {
         name: "TypeScript",
-        icon: "/images/TypeScript.png",
+        icon: "/images/TypeScript.webp",
         description: "Typed JavaScript; my daily language for full-stack work.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,122,255,0.7)]",
         proficiency: 85,
@@ -38,7 +38,7 @@ const techSections = [
       },
       {
         name: "React",
-        icon: "/images/reactL.png",
+        icon: "/images/reactL.webp",
         description: "Building dynamic front-end applications.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(97,218,251,0.7)]",
         proficiency: 90,
@@ -46,7 +46,7 @@ const techSections = [
       },
       {
         name: "JavaScript",
-        icon: "/images/JavascriptV2.png",
+        icon: "/images/JavascriptV2.webp",
         description: "The language of the web.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(247,223,30,0.7)]",
         proficiency: 80,
@@ -54,7 +54,7 @@ const techSections = [
       },
       {
         name: "SQL",
-        icon: "/images/database.png",
+        icon: "/images/database.webp",
         description: "Managing and querying relational databases.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.7)]",
         proficiency: 85,
@@ -62,7 +62,7 @@ const techSections = [
       },
       {
         name: "VBA",
-        icon: "/images/VBA.png",
+        icon: "/images/VBA.webp",
         description: "Embedded within MS Office applications.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,117,143,0.7)]",
         proficiency: 75,
@@ -70,7 +70,7 @@ const techSections = [
       },
       {
         name: "HTML",
-        icon: "/images/html.png",
+        icon: "/images/html.webp",
         description: "The skeleton of all web pages.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(227,76,38,0.7)]",
         proficiency: 80,
@@ -78,7 +78,7 @@ const techSections = [
       },
       {
         name: "CSS",
-        icon: "/images/css-3.png",
+        icon: "/images/css-3.webp",
         description: "Styling and designing web content.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(21,114,182,0.7)]",
         proficiency: 90,
@@ -91,7 +91,7 @@ const techSections = [
     technologies: [
       {
         name: "Kotlin",
-        icon: "/images/Kotlin.png",
+        icon: "/images/Kotlin.webp",
         description: "Modern language for Android development.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(127,82,255,0.7)]",
         proficiency: 75,
@@ -107,7 +107,7 @@ const techSections = [
       },
       {
         name: "VB.NET",
-        icon: "/images/VB.png",
+        icon: "/images/VB.webp",
         description: "Object-oriented language on the .NET Framework.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,122,255,0.7)]",
         proficiency: 65,
@@ -168,7 +168,7 @@ const techSections = [
       },
       {
         name: "Tailwind CSS",
-        icon: "/images/TailwindV2.png",
+        icon: "/images/TailwindV2.webp",
         description: "A utility-first CSS framework.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(56,189,248,0.7)]",
         proficiency: 95,
@@ -263,7 +263,7 @@ const techSections = [
     technologies: [
       {
         name: "MS Office",
-        icon: "/images/office.png",
+        icon: "/images/office.webp",
         description: "Suite of productivity applications.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(216,66,40,0.7)]",
         proficiency: 95,
@@ -271,7 +271,7 @@ const techSections = [
       },
       {
         name: "Google Suite",
-        icon: "/images/google.png",
+        icon: "/images/google.webp",
         description: "Cloud-based collaboration tools.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(66,133,244,0.7)]",
         proficiency: 95,
@@ -279,7 +279,7 @@ const techSections = [
       },
       {
         name: "Adobe Suite",
-        icon: "/images/Adobe.png",
+        icon: "/images/Adobe.webp",
         description: "Creative design software suite.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(255,85,85,0.7)]",
         proficiency: 85,
@@ -287,7 +287,7 @@ const techSections = [
       },
       {
         name: "GitHub",
-        icon: "/images/github.png",
+        icon: "/images/github.webp",
         description: "Version control and collaboration.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.7)]",
         proficiency: 90,
@@ -311,7 +311,7 @@ const techSections = [
       },
       {
         name: "Docker",
-        icon: "/images/Docker.png",
+        icon: "/images/Docker.webp",
         description: "Containerization platform.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,122,255,0.7)]",
         proficiency: 75,
@@ -319,7 +319,7 @@ const techSections = [
       },
       {
         name: "Digital Ocean",
-        icon: "/images/DigitalOcean.png",
+        icon: "/images/DigitalOcean.webp",
         description: "Cloud infrastructure provider.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,164,239,0.7)]",
         proficiency: 80,
@@ -327,7 +327,7 @@ const techSections = [
       },
       {
         name: "Kubernetes",
-        icon: "/images/Kubernetes.png",
+        icon: "/images/Kubernetes.webp",
         description: "Container orchestration platform.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,122,255,0.7)]",
         proficiency: 65,
@@ -340,7 +340,7 @@ const techSections = [
     technologies: [
       {
         name: "Windows",
-        icon: "/images/windows.png",
+        icon: "/images/windows.webp",
         description: "The world's most popular desktop OS.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,164,239,0.7)]",
         proficiency: 95,
@@ -348,7 +348,7 @@ const techSections = [
       },
       {
         name: "Linux",
-        icon: "/images/linux.png",
+        icon: "/images/linux.webp",
         description: "The open-source operating system.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(252,204,1,0.8)]",
         proficiency: 65,
@@ -361,7 +361,7 @@ const techSections = [
     technologies: [
       {
         name: "Azure",
-        icon: "/images/Azure.png",
+        icon: "/images/Azure.webp",
         description: "Microsoft's cloud computing platform.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,164,239,0.7)]",
         proficiency: 55,

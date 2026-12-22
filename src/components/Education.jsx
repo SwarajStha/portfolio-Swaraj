@@ -11,7 +11,7 @@ const educationData = [
     id: "masters",
     degree: "M.Sc. in Management & Digital Technology",
     university: "Technical University of Munich (Heilbronn Campus), Germany",
-    logo: "/images/TUM.png",
+    logo: "/images/TUM.webp",
     dates: "October 2025",
     summaryAchievements: [
       { icon: "status", text: "2-Year Program" },
@@ -39,7 +39,7 @@ const educationData = [
     id: "uni",
     degree: "Bachelor of Computing Science & Business Administration",
     university: "Saint Mary’s University, Halifax, Canada",
-    logo: "/images/SMU.png",
+    logo: "/images/SMU.webp",
     dates: "September 2020 - May 2024",
     coop: "Co-operative Education Program",
     summaryAchievements: [

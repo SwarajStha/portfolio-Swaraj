@@ -18,6 +18,8 @@ const TechHexagon = ({ icon, name, description, glowColor }) => {
 
       {/* The icon inside also scales up responsively */}
       <img
+        loading="lazy"
+        decoding="async"
         src={icon}
         alt={`${name} icon`}
         className={`w-12 h-12 md:w-16 md:h-16 object-contain transition-all duration-300 group-hover:scale-110 ${glowColor}`}

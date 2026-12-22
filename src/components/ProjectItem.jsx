@@ -43,6 +43,8 @@ const ProjectItem = ({ title, img, tech, category, period, status, onSelect, onS
       {/* Main Content (Image & Overlay) */}
       <div className="relative h-48 md:h-56 w-full overflow-hidden">
         <img
+          loading="lazy"
+          decoding="async"
           src={img}
           alt={title}
           className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"

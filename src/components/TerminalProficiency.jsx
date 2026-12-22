@@ -32,28 +32,28 @@ const Typewriter = ({ text, className, delay = 0 }) => {
 import Draggable from "react-draggable";
 
 // Icon Imports
-import pythonIcon from "../assets/Python.png";
-import reactIcon from "../assets/reactL.png";
-import jsIcon from "../assets/JavascriptV2.png";
-import kotlinIcon from "../assets/Kotlin.png";
-import javaIcon from "../assets/java.png";
-import sqlIcon from "../assets/database.png";
-import vbaIcon from "../assets/VBA.png";
-import htmlIcon from "../assets/html.png";
-import cssIcon from "../assets/css-3.png";
-import vbIcon from "../assets/VB.png";
-import tsIcon from "../assets/TypeScript.png";
-import tailwindIcon from "../assets/TailwindV2.png";
-import officeIcon from "../assets/office.png";
-import googleIcon from "../assets/google.png";
-import windowsIcon from "../assets/windows.png";
-import linuxIcon from "../assets/linux.png";
-import azureIcon from "../assets/Azure.png";
-import digitalOceanIcon from "../assets/DigitalOcean.png";
-import dockerIcon from "../assets/Docker.png";
-import k8sIcon from "../assets/Kubernetes.png";
-import githubIcon from "../assets/github.png";
-import adobeIcon from "../assets/Adobe.png";
+import pythonIcon from "../assets/Python.webp";
+import reactIcon from "../assets/reactL.webp";
+import jsIcon from "../assets/JavascriptV2.webp";
+import kotlinIcon from "../assets/Kotlin.webp";
+import javaIcon from "../assets/java.webp";
+import sqlIcon from "../assets/database.webp";
+import vbaIcon from "../assets/VBA.webp";
+import htmlIcon from "../assets/html.webp";
+import cssIcon from "../assets/css-3.webp";
+import vbIcon from "../assets/VB.webp";
+import tsIcon from "../assets/TypeScript.webp";
+import tailwindIcon from "../assets/TailwindV2.webp";
+import officeIcon from "../assets/office.webp";
+import googleIcon from "../assets/google.webp";
+import windowsIcon from "../assets/windows.webp";
+import linuxIcon from "../assets/linux.webp";
+import azureIcon from "../assets/Azure.webp";
+import digitalOceanIcon from "../assets/DigitalOcean.webp";
+import dockerIcon from "../assets/Docker.webp";
+import k8sIcon from "../assets/Kubernetes.webp";
+import githubIcon from "../assets/github.webp";
+import adobeIcon from "../assets/Adobe.webp";
 
 
 const iconMap = {
@@ -270,6 +270,8 @@ const TerminalProficiency = ({ title, data, bgColors = {}, isCollapsed = false, 
                                                         <div className="text-blue-400 font-bold flex-1 truncate group-hover:text-blue-300 group-hover:drop-shadow-[0_0_10px_rgba(96,165,250,0.8)] transition-all duration-200 flex items-center">
                                                             {iconSrc ? (
                                                                 <img
+                                                                    loading="lazy"
+                                                                    decoding="async"
                                                                     src={iconSrc}
                                                                     alt={tech.name}
                                                                     className="w-4 h-4 mr-2 object-contain opacity-80 group-hover:opacity-100 transition-opacity"

@@ -13,7 +13,7 @@ const photographyData = [
     commitHash: "3f2a1b",
     branch: "feature/scopio-portfolio",
     displayCmd: "display Scopio_Profile.png",
-    image: "/images/Scopio.png",
+    image: "/images/Scopio.webp",
     description: "A curated collection of my professional event and portrait photography found on Scop.io.",
     mountScript: "./link_scopio.sh",
     link: "https://artist.scop.io/swaraj-shrestha-34f22243",
@@ -29,7 +29,7 @@ const photographyData = [
     commitHash: "8c7d6e",
     branch: "feature/wix-portfolio",
     displayCmd: "display Phorography_Web_Cover.jpg",
-    image: "/images/WIX.png", // Ensure this path matches the user's files
+    image: "/images/WIX.webp", // Ensure this path matches the user's files
     description: "My personal photography site featuring landscapes and creative projects hosted on Wix.",
     mountScript: "./link_photography.sh",
     link: "https://swarajshrestha.wixsite.com/swarajphotography",
@@ -92,6 +92,8 @@ const PhotoTerminal = ({ data }) => {
           <div className="relative rounded border border-gray-700 p-1 bg-black/40 shadow-inner group-hover:border-gray-500 transition-colors mt-2">
             <div className="aspect-[4/5] overflow-hidden rounded relative">
               <img
+                loading="lazy"
+                decoding="async"
                 src={data.image}
                 alt={data.title}
                 className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
