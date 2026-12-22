@@ -20,11 +20,10 @@ const Homepage = () => {
           </h1>
 
           <p className="mt-6 max-w-[40rem] text-xl sm:text-2xl md:text-3xl font-semibold text-gray-900 leading-snug">
-            Full-stack developer and M.Sc. student in Management &amp; Digital Technology at TUM.
+            Full-stack developer and M.Sc. student in Management &amp; Digital Technology at TUM
           </p>
           <p className="mt-3 max-w-[40rem] text-base sm:text-lg text-gray-800 leading-relaxed">
             Working student at SideStream, building features for a production ERP with TypeScript, Vue and Nuxt.
-            Based in Heilbronn, Germany.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
