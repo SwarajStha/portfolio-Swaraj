@@ -11,7 +11,7 @@ A single-page portfolio built with React, Vite and Tailwind CSS. Each section bo
 ## Sections
 
 ### Home
-Name, one line on what I do (role, degree, current job, location), a **View projects** button, a **Download CV** button for [`public/Resume.pdf`](public/Resume.pdf), and LinkedIn and GitHub links. Sections follow in this order: Experience, Projects, Technologies, Education, Photography, About.
+Name, one line on what I do (role, degree, current job), a **View projects** button, a **Download CV** button for [`public/Resume.pdf`](public/Resume.pdf), and LinkedIn and GitHub links. Sections follow in this order: Experience, Projects, Technologies, Education, Photography, About.
 
 ### Experience
 A timeline drawn as a real `git log --graph`. Each role is a "commit" card with a hash, a branch and an `[ACTIVE]` or `[STABLE]` tag. Jobs sit on `main` (on the right, with the current role as `HEAD`); university roles live on `feature/…` branches (on the left) that fork off `main` and merge back when the last role on them ends, with parallel branches in their own coloured lanes. Clicking a card opens the full role description.
@@ -55,6 +55,8 @@ A VS Code-style window with a short bio written as code (`Bio.js`), a draggable 
 
 ![About section](docs/screenshots/about.jpg)
 
+A footer closes the page with LinkedIn, GitHub, the CV and a back-to-top link.
+
 ---
 
 ## Tech Stack
@@ -65,9 +67,10 @@ A VS Code-style window with a short bio written as code (`Bio.js`), a draggable 
 | Build tool / dev server | [Vite](https://vite.dev/) |
 | Styling | [Tailwind CSS 3](https://tailwindcss.com/) |
 | Icons | [React Icons](https://react-icons.github.io/react-icons/) |
-| Typing animation (Home) | [react-type-animation](https://www.npmjs.com/package/react-type-animation) |
 | Draggable windows | [react-draggable](https://www.npmjs.com/package/react-draggable) |
 | Detail windows | [react-modal](https://www.npmjs.com/package/react-modal) |
+
+**Images:** site images are WebP, sized for how large they appear on screen, and load lazily below the first screen.
 
 **Hosting:** DigitalOcean App Platform, which deploys automatically from the `main` branch.
 
