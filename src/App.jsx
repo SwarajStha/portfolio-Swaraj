@@ -6,6 +6,7 @@ import Education from './components/Education'
 import Contact from './components/Contact'
 import Projects from './components/Projects'
 import Photography from './components/Photography'
+import Footer from './components/Footer'
 
 function App() {
   return (
@@ -13,7 +14,7 @@ function App() {
       {/* Global Background */}
       <img
         className="fixed top-0 left-0 w-full h-screen object-cover object-left -z-10"
-        src="/backgroundPPcropped.jpg"
+        src="/backgroundPPcropped.webp"
         alt="Background"
       />
       <Header />
@@ -25,6 +26,7 @@ function App() {
       <Education />
       <Photography />
       <Contact />
+      <Footer />
     </div>
   )
 }
