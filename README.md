@@ -51,7 +51,7 @@ Two terminal-style cards linking to external photography portfolios on Scop.io a
 ![Photography section](docs/screenshots/photography.jpg)
 
 ### About
-A VS Code-style window with a short bio written as code (`Bio.js`), a draggable profile photo and a contact form (`contact.json`). Form submissions are sent through [Getform](https://getform.io).
+A VS Code-style window with a short bio written as code (`Bio.js`), a profile photo and a contact form. A dot on the `contact.json` tab hints that it opens: it lists email, GitHub and LinkedIn. Form submissions are sent through [Getform](https://getform.io).
 
 ![About section](docs/screenshots/about.jpg)
 
