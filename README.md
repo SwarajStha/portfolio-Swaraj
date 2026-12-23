@@ -11,12 +11,7 @@ A single-page portfolio built with React, Vite and Tailwind CSS. Each section bo
 ## Sections
 
 ### Home
-Name, an animated "I'm a …" tagline, LinkedIn and GitHub links, and a **Resume** button that downloads [`public/Resume.pdf`](public/Resume.pdf).
-
-### Education
-One card per school (TUM, Saint Mary's University, Rato Bangala School). **View Details** opens a window with coursework, awards and scholarships.
-
-![Education section](docs/screenshots/education.jpg)
+Name, one line on what I do (role, degree, current job), a **View projects** button, a **Download CV** button for [`public/Resume.pdf`](public/Resume.pdf), and LinkedIn and GitHub links. Sections follow in this order: Experience, Projects, Technologies, Education, Photography, About.
 
 ### Experience
 A timeline drawn as a real `git log --graph`. Each role is a "commit" card with a hash, a branch and an `[ACTIVE]` or `[STABLE]` tag. Jobs sit on `main` (on the right, with the current role as `HEAD`); university roles live on `feature/…` branches (on the left) that fork off `main` and merge back when the last role on them ends, with parallel branches in their own coloured lanes. Clicking a card opens the full role description.
@@ -31,6 +26,7 @@ A timeline drawn as a real `git log --graph`. Each role is a "commit" card with 
 
   Screens advance on their own (pausing on hover); use the dots, the arrows or the edges of the screen to move through them.
 - **Project grid:** filter it with `ls --all`, `--ai`, `--web`, `--mobile`, `--xr`, `--data` or `--desktop`. A project can belong to more than one filter. Featured projects carry a **★ featured** badge that jumps to them in the showcase.
+- **Project cards** show when the work happened and its real status (Complete, In progress, Ongoing).
 - **Project details:** clicking a project opens a VS Code-style window with a README-style write-up, screenshots and links.
 
 ![Projects section](docs/screenshots/projects.jpg)
@@ -44,15 +40,22 @@ A terminal that lists skills in groups with `ls -l`. It starts **collapsed**: us
 
 ![Technologies section](docs/screenshots/technologies.jpg)
 
+### Education
+One card per school (TUM, Saint Mary's University, Rato Bangala School). **View Details** opens a window with coursework, awards and scholarships.
+
+![Education section](docs/screenshots/education.jpg)
+
 ### Photography
 Two terminal-style cards linking to external photography portfolios on Scop.io and Wix.
 
 ![Photography section](docs/screenshots/photography.jpg)
 
 ### About
-A VS Code-style window with a short bio written as code (`Bio.js`), a draggable profile photo and a contact form (`contact.json`). Form submissions are sent through [Getform](https://getform.io).
+A VS Code-style window with a short bio written as code (`Bio.js`), a profile photo and a contact form. A dot on the `contact.json` tab hints that it opens: it lists email, GitHub and LinkedIn. Form submissions are sent through [Getform](https://getform.io).
 
 ![About section](docs/screenshots/about.jpg)
+
+A footer closes the page with LinkedIn, GitHub, the CV and a back-to-top link.
 
 ---
 
@@ -64,9 +67,10 @@ A VS Code-style window with a short bio written as code (`Bio.js`), a draggable 
 | Build tool / dev server | [Vite](https://vite.dev/) |
 | Styling | [Tailwind CSS 3](https://tailwindcss.com/) |
 | Icons | [React Icons](https://react-icons.github.io/react-icons/) |
-| Typing animation (Home) | [react-type-animation](https://www.npmjs.com/package/react-type-animation) |
 | Draggable windows | [react-draggable](https://www.npmjs.com/package/react-draggable) |
 | Detail windows | [react-modal](https://www.npmjs.com/package/react-modal) |
+
+**Images:** site images are WebP, sized for how large they appear on screen, and load lazily below the first screen.
 
 **Hosting:** DigitalOcean App Platform, which deploys automatically from the `main` branch.
 

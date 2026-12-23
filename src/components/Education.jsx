@@ -11,7 +11,7 @@ const educationData = [
     id: "masters",
     degree: "M.Sc. in Management & Digital Technology",
     university: "Technical University of Munich (Heilbronn Campus), Germany",
-    logo: "/images/TUM.png",
+    logo: "/images/TUM.webp",
     dates: "October 2025",
     summaryAchievements: [
       { icon: "status", text: "2-Year Program" },
@@ -39,7 +39,7 @@ const educationData = [
     id: "uni",
     degree: "Bachelor of Computing Science & Business Administration",
     university: "Saint Mary’s University, Halifax, Canada",
-    logo: "/images/SMU.png",
+    logo: "/images/SMU.webp",
     dates: "September 2020 - May 2024",
     coop: "Co-operative Education Program",
     summaryAchievements: [
@@ -121,9 +121,9 @@ const Education = () => {
         >
           <div className="max-w-[1240px] mx-auto">
             <div className="text-center mb-16">
-              <h1 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
+              <h2 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
                 EDUCATION
-              </h1>
+              </h2>
             </div>
 
             {/* MODIFICATION 3: Looping over the data array to render multiple cards */}

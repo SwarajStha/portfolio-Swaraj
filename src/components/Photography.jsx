@@ -13,7 +13,7 @@ const photographyData = [
     commitHash: "3f2a1b",
     branch: "feature/scopio-portfolio",
     displayCmd: "display Scopio_Profile.png",
-    image: "/images/Scopio.png",
+    image: "/images/Scopio.webp",
     description: "A curated collection of my professional event and portrait photography found on Scop.io.",
     mountScript: "./link_scopio.sh",
     link: "https://artist.scop.io/swaraj-shrestha-34f22243",
@@ -29,7 +29,7 @@ const photographyData = [
     commitHash: "8c7d6e",
     branch: "feature/wix-portfolio",
     displayCmd: "display Phorography_Web_Cover.jpg",
-    image: "/images/WIX.png", // Ensure this path matches the user's files
+    image: "/images/WIX.webp", // Ensure this path matches the user's files
     description: "My personal photography site featuring landscapes and creative projects hosted on Wix.",
     mountScript: "./link_photography.sh",
     link: "https://swarajshrestha.wixsite.com/swarajphotography",
@@ -51,11 +51,11 @@ const PhotoTerminal = ({ data }) => {
         </div>
 
         {/* Terminal Permissions Header - Matches Experience */}
-        <div className="font-mono text-[10px] sm:text-xs text-gray-500 mb-4 border-b border-gray-800 pb-2 overflow-x-auto whitespace-nowrap scrollbar-hide">
+        <div className="font-mono text-[10px] sm:text-xs text-gray-400 mb-4 border-b border-gray-800 pb-2 overflow-x-auto whitespace-nowrap scrollbar-hide">
           <span className="mr-3">{data.permissions}</span>
           <span className="mr-3 text-cyan-500">{data.owner}</span>
           <span className="mr-3 text-gray-400">{data.group}</span>
-          <span className="mr-3 text-gray-500">{data.date}</span>
+          <span className="mr-3 text-gray-400">{data.date}</span>
         </div>
 
         {/* Git Header: Commit Hash - Matches Experience */}
@@ -92,6 +92,8 @@ const PhotoTerminal = ({ data }) => {
           <div className="relative rounded border border-gray-700 p-1 bg-black/40 shadow-inner group-hover:border-gray-500 transition-colors mt-2">
             <div className="aspect-[4/5] overflow-hidden rounded relative">
               <img
+                loading="lazy"
+                decoding="async"
                 src={data.image}
                 alt={data.title}
                 className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
@@ -140,9 +142,9 @@ const Photography = () => {
 
           {/* Section Header */}
           <div className="text-center mb-10">
-            <h1 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2 mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2 mb-6">
               PHOTOGRAPHY
-            </h1>
+            </h2>
 
             {/* Main Command Line Subheader */}
             <div className="font-mono text-sm md:text-base text-left max-w-4xl mx-auto bg-black/30 p-2 rounded border border-gray-700 shadow-lg backdrop-blur-sm">

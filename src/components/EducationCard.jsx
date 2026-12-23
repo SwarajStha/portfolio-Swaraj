@@ -31,6 +31,8 @@ const EducationCard = ({ data, onOpenModal, isFirst, isLast }) => {
       {/* Header Section */}
       <div className="flex flex-col items-start text-left">
         <img
+          loading="lazy"
+          decoding="async"
           src={data.logo}
           alt={`${data.university} Logo`}
           className="h-16 w-auto mb-6 object-contain filter drop-shadow-md"

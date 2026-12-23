@@ -22,65 +22,57 @@ const techSections = [
     technologies: [
       {
         name: "Python",
-        icon: "/images/Python.png",
+        icon: "/images/Python.webp",
         description: "Versatile for backend and data science.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(255,212,59,0.7)]",
         proficiency: 90,
         date: "Jan 10 2020",
       },
       {
         name: "TypeScript",
-        icon: "/images/TypeScript.png",
+        icon: "/images/TypeScript.webp",
         description: "Typed JavaScript; my daily language for full-stack work.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,122,255,0.7)]",
         proficiency: 85,
         date: "May 15 2022",
       },
       {
         name: "React",
-        icon: "/images/reactL.png",
-        description: "Building dynamic front-end applications.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(97,218,251,0.7)]",
+        icon: "/images/reactL.webp",
+        description: "Front-end apps, including this site.",
         proficiency: 90,
         date: "Mar 15 2021",
       },
       {
         name: "JavaScript",
-        icon: "/images/JavascriptV2.png",
+        icon: "/images/JavascriptV2.webp",
         description: "The language of the web.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(247,223,30,0.7)]",
         proficiency: 80,
         date: "Sep 14 2016",
       },
       {
         name: "SQL",
-        icon: "/images/database.png",
+        icon: "/images/database.webp",
         description: "Managing and querying relational databases.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.7)]",
         proficiency: 85,
         date: "Mar 05 2018",
       },
       {
         name: "VBA",
-        icon: "/images/VBA.png",
+        icon: "/images/VBA.webp",
         description: "Embedded within MS Office applications.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,117,143,0.7)]",
         proficiency: 75,
         date: "Feb 10 2020",
       },
       {
         name: "HTML",
-        icon: "/images/html.png",
+        icon: "/images/html.webp",
         description: "The skeleton of all web pages.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(227,76,38,0.7)]",
         proficiency: 80,
         date: "Jun 10 2015",
       },
       {
         name: "CSS",
-        icon: "/images/css-3.png",
+        icon: "/images/css-3.webp",
         description: "Styling and designing web content.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(21,114,182,0.7)]",
         proficiency: 90,
         date: "Jul 22 2015",
       },
@@ -91,25 +83,22 @@ const techSections = [
     technologies: [
       {
         name: "Kotlin",
-        icon: "/images/Kotlin.png",
+        icon: "/images/Kotlin.webp",
         description: "Modern language for Android development.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(127,82,255,0.7)]",
         proficiency: 75,
         date: "Jun 20 2021",
       },
       {
         name: "Java",
         icon: "/images/java.png",
-        description: "Robust, object-oriented programming.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(237,30,36,0.7)]",
+        description: "Object-oriented programming; helped students debug it as a TA.",
         proficiency: 75,
         date: "Sep 01 2020",
       },
       {
         name: "VB.NET",
-        icon: "/images/VB.png",
+        icon: "/images/VB.webp",
         description: "Object-oriented language on the .NET Framework.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,122,255,0.7)]",
         proficiency: 65,
         date: "Nov 12 2017",
       },
@@ -122,7 +111,6 @@ const techSections = [
         name: "Vue 3",
         icon: vueIcon,
         description: "Progressive framework for reactive front-ends.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(65,184,131,0.7)]",
         proficiency: 85,
         date: "May 04 2026",
       },
@@ -130,7 +118,6 @@ const techSections = [
         name: "Nuxt",
         icon: nuxtIcon,
         description: "Full-stack Vue framework with the Nitro server.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,220,130,0.7)]",
         proficiency: 75,
         date: "May 04 2026",
       },
@@ -138,7 +125,6 @@ const techSections = [
         name: "tRPC",
         icon: trpcIcon,
         description: "End-to-end type-safe APIs for TypeScript.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(57,142,231,0.7)]",
         proficiency: 75,
         date: "May 04 2026",
       },
@@ -146,7 +132,6 @@ const techSections = [
         name: "Zod",
         icon: zodIcon,
         description: "TypeScript-first schema validation.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(64,138,255,0.7)]",
         proficiency: 75,
         date: "May 04 2026",
       },
@@ -154,7 +139,6 @@ const techSections = [
         name: "Prisma",
         icon: prismaIcon,
         description: "Type-safe ORM for Node.js and TypeScript.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.7)]",
         proficiency: 75,
         date: "May 04 2026",
       },
@@ -162,15 +146,13 @@ const techSections = [
         name: "FastAPI",
         icon: fastapiIcon,
         description: "High-performance Python web APIs.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(5,153,139,0.7)]",
         proficiency: 70,
         date: "May 11 2026",
       },
       {
         name: "Tailwind CSS",
-        icon: "/images/TailwindV2.png",
+        icon: "/images/TailwindV2.webp",
         description: "A utility-first CSS framework.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(56,189,248,0.7)]",
         proficiency: 95,
         date: "Apr 05 2022",
       },
@@ -183,7 +165,6 @@ const techSections = [
         name: "NumPy",
         icon: numpyIcon,
         description: "Numerical computing with arrays in Python.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(77,171,207,0.7)]",
         proficiency: 80,
         date: "May 10 2023",
       },
@@ -191,7 +172,6 @@ const techSections = [
         name: "Pandas",
         icon: pandasIcon,
         description: "Data wrangling and analysis in Python.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(231,4,136,0.7)]",
         proficiency: 85,
         date: "Oct 20 2025",
       },
@@ -199,7 +179,6 @@ const techSections = [
         name: "scikit-learn",
         icon: sklearnIcon,
         description: "Classical machine learning in Python.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(247,147,30,0.7)]",
         proficiency: 70,
         date: "May 18 2026",
       },
@@ -212,7 +191,6 @@ const techSections = [
         name: "Claude API",
         icon: claudeIcon,
         description: "Building LLM features with the Anthropic SDK.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(217,119,87,0.7)]",
         proficiency: 85,
         date: "May 11 2026",
       },
@@ -220,7 +198,6 @@ const techSections = [
         name: "LLM Agents & Tool Use",
         icon: null,
         description: "Streaming, resumable agents that call tools.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(217,119,87,0.7)]",
         proficiency: 80,
         date: "May 18 2026",
       },
@@ -228,7 +205,6 @@ const techSections = [
         name: "MCP",
         icon: mcpIcon,
         description: "Model Context Protocol servers and clients.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.7)]",
         proficiency: 70,
         date: "Jun 01 2026",
       },
@@ -236,7 +212,6 @@ const techSections = [
         name: "Prompt Engineering",
         icon: null,
         description: "Persona- and regime-based prompt design.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(217,119,87,0.7)]",
         proficiency: 85,
         date: "Oct 20 2025",
       },
@@ -244,7 +219,6 @@ const techSections = [
         name: "pgvector Embeddings",
         icon: postgresIcon,
         description: "Vector similarity search inside PostgreSQL.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(51,103,145,0.7)]",
         proficiency: 70,
         date: "May 18 2026",
       },
@@ -252,7 +226,6 @@ const techSections = [
         name: "Claude Code",
         icon: claudeCodeIcon,
         description: "Agentic coding in the terminal and IDE.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(217,119,87,0.7)]",
         proficiency: 85,
         date: "May 04 2026",
       },
@@ -263,33 +236,29 @@ const techSections = [
     technologies: [
       {
         name: "MS Office",
-        icon: "/images/office.png",
+        icon: "/images/office.webp",
         description: "Suite of productivity applications.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(216,66,40,0.7)]",
         proficiency: 95,
         date: "Jan 15 2012",
       },
       {
         name: "Google Suite",
-        icon: "/images/google.png",
+        icon: "/images/google.webp",
         description: "Cloud-based collaboration tools.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(66,133,244,0.7)]",
         proficiency: 95,
         date: "May 05 2014",
       },
       {
         name: "Adobe Suite",
-        icon: "/images/Adobe.png",
+        icon: "/images/Adobe.webp",
         description: "Creative design software suite.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(255,85,85,0.7)]",
         proficiency: 85,
         date: "Aug 10 2013",
       },
       {
         name: "GitHub",
-        icon: "/images/github.png",
+        icon: "/images/github.webp",
         description: "Version control and collaboration.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.7)]",
         proficiency: 90,
         date: "Jan 20 2020",
       },
@@ -297,7 +266,6 @@ const techSections = [
         name: "GitHub Actions",
         icon: githubActionsIcon,
         description: "CI/CD workflows for testing and deployment.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(32,136,255,0.7)]",
         proficiency: 70,
         date: "May 11 2026",
       },
@@ -305,31 +273,27 @@ const techSections = [
         name: "PostgreSQL",
         icon: postgresIcon,
         description: "Relational database for production apps.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(51,103,145,0.7)]",
         proficiency: 80,
         date: "May 04 2026",
       },
       {
         name: "Docker",
-        icon: "/images/Docker.png",
+        icon: "/images/Docker.webp",
         description: "Containerization platform.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,122,255,0.7)]",
         proficiency: 75,
         date: "Sep 05 2022",
       },
       {
         name: "Digital Ocean",
-        icon: "/images/DigitalOcean.png",
+        icon: "/images/DigitalOcean.webp",
         description: "Cloud infrastructure provider.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,164,239,0.7)]",
         proficiency: 80,
         date: "Oct 12 2022",
       },
       {
         name: "Kubernetes",
-        icon: "/images/Kubernetes.png",
+        icon: "/images/Kubernetes.webp",
         description: "Container orchestration platform.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,122,255,0.7)]",
         proficiency: 65,
         date: "Nov 20 2023",
       },
@@ -340,17 +304,15 @@ const techSections = [
     technologies: [
       {
         name: "Windows",
-        icon: "/images/windows.png",
+        icon: "/images/windows.webp",
         description: "The world's most popular desktop OS.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,164,239,0.7)]",
         proficiency: 95,
         date: "Feb 20 2012",
       },
       {
         name: "Linux",
-        icon: "/images/linux.png",
+        icon: "/images/linux.webp",
         description: "The open-source operating system.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(252,204,1,0.8)]",
         proficiency: 65,
         date: "Mar 10 2020",
       },
@@ -361,9 +323,8 @@ const techSections = [
     technologies: [
       {
         name: "Azure",
-        icon: "/images/Azure.png",
+        icon: "/images/Azure.webp",
         description: "Microsoft's cloud computing platform.",
-        glowColor: "hover:drop-shadow-[0_0_12px_rgba(0,164,239,0.7)]",
         proficiency: 55,
         date: "Jul 15 2023",
       },
@@ -386,6 +347,7 @@ const sectionCategories = [
 // Hand-drawn style annotation used for the Drag / Expand / Collapse hints
 const Annotation = ({ label, className = "", style, textClass, textStyle, svgSize, path, markerId, onClick }) => (
   <div
+    aria-hidden="true"
     className={`absolute z-40 hidden md:block pointer-events-none ${className}`}
     style={style}
   >
@@ -435,9 +397,9 @@ const Technologies = () => {
         >
           <div className="max-w-[1240px] mx-auto">
             <div className="text-center mb-16 px-4">
-              <h1 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
+              <h2 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
                 TECHNOLOGIES
-              </h1>
+              </h2>
             </div>
 
             <div className="px-4">
@@ -461,7 +423,7 @@ const Technologies = () => {
                     textClass="text-5xl mb-1 whitespace-nowrap"
                     textStyle={{ transform: "translate(-10px, 10px)" }}
                     svgSize={[140, 120]}
-                    path="M 20 15 Q 20 80 90 113"
+                    path="M 20 15 Q 80 40 87 108"
                     markerId="arrowhead-expand"
                     onClick={() => setIsCollapsed(false)}
                   />
@@ -473,7 +435,7 @@ const Technologies = () => {
                     textClass="text-3xl mb-1"
                     textStyle={{ transform: "translate(-10px, 10px)" }}
                     svgSize={[100, 90]}
-                    path="M 10 20 Q 10 60 55 85"
+                    path="M 10 20 Q 45 30 52 80"
                     markerId="arrowhead-collapse"
                     onClick={() => setIsCollapsed(true)}
                   />
