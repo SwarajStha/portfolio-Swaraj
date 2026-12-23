@@ -25,7 +25,7 @@ const projectData = [
     status: "in-progress",
     title: "CourseNotes",
     category: "mobile",
-    img: "/images/KotlinApp.webp",
+    img: "/images/CourseNotes.webp",
     layout: "portrait-4",
     images: [
       "/images/Class_Scheduler(0).webp",
@@ -673,9 +673,9 @@ const Projects = () => {
         >
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-8">
-              <h1 className="text-white text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
+              <h2 className="text-white text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
                 PROJECTS
-              </h1>
+              </h2>
               <div className="mt-4 font-mono text-cyan-400 text-sm">
                 swaraj@portfolio:~/projects$ ls -l
               </div>
@@ -701,8 +701,10 @@ const Projects = () => {
                 {categories.map(cat => (
                   <button
                     key={cat}
+                    type="button"
+                    aria-pressed={activeCategory === cat}
                     onClick={() => setActiveCategory(cat)}
-                    className={`px-3 py-1 rounded transition-all duration-200 ${activeCategory === cat
+                    className={`relative px-3 py-1 rounded transition-all duration-200 after:absolute after:inset-x-0 after:-inset-y-2 ${activeCategory === cat
                       ? "bg-blue-500/20 text-cyan-400 border border-cyan-500/50 shadow-[0_0_10px_rgba(34,211,238,0.3)]"
                       : "text-gray-300 hover:text-white hover:bg-white/5"
                       }`}
@@ -728,7 +730,7 @@ const Projects = () => {
                 ))}
 
                 {otherProjects.length === 0 && (
-                  <div className="col-span-full text-center py-20 text-gray-500 font-mono">
+                  <div className="col-span-full text-center py-20 text-gray-400 font-mono">
                     Directory is empty. No projects found for this category.
                   </div>
                 )}
