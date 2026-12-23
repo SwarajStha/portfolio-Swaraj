@@ -386,6 +386,7 @@ const sectionCategories = [
 // Hand-drawn style annotation used for the Drag / Expand / Collapse hints
 const Annotation = ({ label, className = "", style, textClass, textStyle, svgSize, path, markerId, onClick }) => (
   <div
+    aria-hidden="true"
     className={`absolute z-40 hidden md:block pointer-events-none ${className}`}
     style={style}
   >
@@ -435,9 +436,9 @@ const Technologies = () => {
         >
           <div className="max-w-[1240px] mx-auto">
             <div className="text-center mb-16 px-4">
-              <h1 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
+              <h2 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
                 TECHNOLOGIES
-              </h1>
+              </h2>
             </div>
 
             <div className="px-4">
@@ -461,7 +462,7 @@ const Technologies = () => {
                     textClass="text-5xl mb-1 whitespace-nowrap"
                     textStyle={{ transform: "translate(-10px, 10px)" }}
                     svgSize={[140, 120]}
-                    path="M 20 15 Q 20 80 90 113"
+                    path="M 20 15 Q 80 40 87 108"
                     markerId="arrowhead-expand"
                     onClick={() => setIsCollapsed(false)}
                   />
@@ -473,7 +474,7 @@ const Technologies = () => {
                     textClass="text-3xl mb-1"
                     textStyle={{ transform: "translate(-10px, 10px)" }}
                     svgSize={[100, 90]}
-                    path="M 10 20 Q 10 60 55 85"
+                    path="M 10 20 Q 45 30 52 80"
                     markerId="arrowhead-collapse"
                     onClick={() => setIsCollapsed(true)}
                   />

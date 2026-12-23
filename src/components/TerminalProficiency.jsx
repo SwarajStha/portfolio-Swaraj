@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { FaChevronRight, FaChevronDown } from "react-icons/fa";
+import { FaChevronRight, FaChevronDown, FaMinus, FaPlus } from "react-icons/fa";
 
 // Helper for typewriter effect
 const Typewriter = ({ text, className, delay = 0 }) => {
@@ -160,17 +160,19 @@ const TerminalProficiency = ({ title, data, bgColors = {}, isCollapsed = false, 
                 ${!isDragging ? "transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)]" : ""}`}
             >
                 {/* Window Title Bar */}
-                <div className={`terminal-header bg-[#1a1b26] px-4 py-2 flex items-center gap-2 border-b border-gray-800 ${isTouch ? "" : "cursor-move"}`}>
-                    <div className="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
+                <div className={`terminal-header bg-[#1a1b26] px-4 py-3 flex items-center gap-2 border-b border-gray-800 ${isTouch ? "" : "cursor-move"}`}>
+                    <div className="w-4 h-4 rounded-full bg-[#ff5f56]"></div>
                     <button
                         type="button"
-                        className="no-drag relative w-3 h-3 rounded-full bg-[#ffbd2e] cursor-pointer hover:bg-yellow-400 transition-colors after:content-[''] after:absolute after:-inset-2"
+                        className="no-drag relative flex w-4 h-4 items-center justify-center rounded-full bg-[#ffbd2e] text-yellow-950 outline-none transition hover:bg-yellow-300 hover:ring-2 hover:ring-yellow-200/60 focus-visible:ring-2 focus-visible:ring-white after:absolute after:-inset-3"
                         onClick={handleToggle}
                         title={isCollapsed ? "Expand" : "Collapse"}
                         aria-label={isCollapsed ? "Expand technologies list" : "Collapse technologies list"}
                         aria-expanded={!isCollapsed}
-                    ></button>
-                    <div className="w-3 h-3 rounded-full bg-[#27c93f]"></div>
+                    >
+                        {isCollapsed ? <FaPlus size={9} aria-hidden="true" /> : <FaMinus size={9} aria-hidden="true" />}
+                    </button>
+                    <div className="w-4 h-4 rounded-full bg-[#27c93f]"></div>
                     <div className="flex-1 flex justify-center text-xs font-sans select-none">
                         <a
                             href="#homepage"
@@ -220,7 +222,7 @@ const TerminalProficiency = ({ title, data, bgColors = {}, isCollapsed = false, 
                             {!isCollapsed && (
                                 <>
                                     {/* Total Usage Line (Optional, or per section) */}
-                                    <div className="text-gray-500 mb-2">total {section.technologies.length * 4}</div>
+                                    <div className="text-gray-400 mb-2">total {section.technologies.length * 4}</div>
 
                                     {/* File List for this Section */}
                                     <div className="flex flex-col gap-1">
@@ -264,7 +266,7 @@ const TerminalProficiency = ({ title, data, bgColors = {}, isCollapsed = false, 
                                                         <span aria-hidden="true" className="text-gray-500 text-xs hidden md:block min-w-[80px] group-hover:text-gray-300 transition-colors">
                                                             4096
                                                         </span>
-                                                        <span className="text-gray-500 text-xs hidden md:block min-w-[100px] group-hover:text-gray-300 transition-colors">
+                                                        <span className="text-gray-400 text-xs hidden md:block min-w-[100px] group-hover:text-gray-300 transition-colors">
                                                             {tech.date || "Oct 25 10:24"}
                                                         </span>
 
