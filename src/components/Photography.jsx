@@ -51,11 +51,11 @@ const PhotoTerminal = ({ data }) => {
         </div>
 
         {/* Terminal Permissions Header - Matches Experience */}
-        <div className="font-mono text-[10px] sm:text-xs text-gray-500 mb-4 border-b border-gray-800 pb-2 overflow-x-auto whitespace-nowrap scrollbar-hide">
+        <div className="font-mono text-[10px] sm:text-xs text-gray-400 mb-4 border-b border-gray-800 pb-2 overflow-x-auto whitespace-nowrap scrollbar-hide">
           <span className="mr-3">{data.permissions}</span>
           <span className="mr-3 text-cyan-500">{data.owner}</span>
           <span className="mr-3 text-gray-400">{data.group}</span>
-          <span className="mr-3 text-gray-500">{data.date}</span>
+          <span className="mr-3 text-gray-400">{data.date}</span>
         </div>
 
         {/* Git Header: Commit Hash - Matches Experience */}
@@ -142,9 +142,9 @@ const Photography = () => {
 
           {/* Section Header */}
           <div className="text-center mb-10">
-            <h1 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2 mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2 mb-6">
               PHOTOGRAPHY
-            </h1>
+            </h2>
 
             {/* Main Command Line Subheader */}
             <div className="font-mono text-sm md:text-base text-left max-w-4xl mx-auto bg-black/30 p-2 rounded border border-gray-700 shadow-lg backdrop-blur-sm">

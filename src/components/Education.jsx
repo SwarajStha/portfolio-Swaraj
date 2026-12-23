@@ -121,9 +121,9 @@ const Education = () => {
         >
           <div className="max-w-[1240px] mx-auto">
             <div className="text-center mb-16">
-              <h1 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
+              <h2 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
                 EDUCATION
-              </h1>
+              </h2>
             </div>
 
             {/* MODIFICATION 3: Looping over the data array to render multiple cards */}

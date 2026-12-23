@@ -203,9 +203,9 @@ const Experience = () => {
           {/* Centered Content Container */}
           <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-20">
-              <h1 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
+              <h2 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
                 EXPERIENCE
-              </h1>
+              </h2>
               <p className="text-gray-400 font-mono mt-4 text-sm">
                 * git log --graph --all
               </p>

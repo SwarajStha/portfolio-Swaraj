@@ -53,6 +53,7 @@ const Header = () => {
 
     return (
         <nav
+            aria-label="Main"
             className={`fixed top-0 w-full z-50 transition-all duration-300 ease-in-out ${isScrolled || nav
                 ? "bg-black/80 backdrop-blur-md py-4 shadow-lg"
                 : "bg-transparent py-6"

@@ -15,17 +15,21 @@ function App() {
       <img
         className="fixed top-0 left-0 w-full h-screen object-cover object-left -z-10"
         src="/backgroundPPcropped.webp"
-        alt="Background"
+        alt=""
       />
-      <Header />
+      <header>
+        <Header />
+      </header>
       {/* Order: who I am, what I do now, the work, how I build, background, then contact */}
-      <Homepage />
-      <Experience />
-      <Projects />
-      <Technologies />
-      <Education />
-      <Photography />
-      <Contact />
+      <main>
+        <Homepage />
+        <Experience />
+        <Projects />
+        <Technologies />
+        <Education />
+        <Photography />
+        <Contact />
+      </main>
       <Footer />
     </div>
   )

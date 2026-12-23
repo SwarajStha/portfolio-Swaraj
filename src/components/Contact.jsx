@@ -41,9 +41,9 @@ const Contact = () => {
         }}
       >
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
-          <h1 className="pt-10 text-white text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
+          <h2 className="pt-10 text-white text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
             ABOUT
-          </h1>
+          </h2>
 
           <div className="relative flex flex-col items-center justify-center w-full pt-8 font-mono">
 
@@ -184,23 +184,23 @@ const Contact = () => {
                       >
                         <div className="grid md:grid-cols-2 gap-6">
                           <div className="flex flex-col">
-                            <label className="text-cyan-300 mb-1">"name": <span className="text-white">value,</span></label>
-                            <input type="text" name="name" className="bg-[#2d2d2d] border border-gray-600 rounded p-2 text-orange-300 focus:border-cyan-400 outline-none font-mono" placeholder="<input-string>" />
+                            <label htmlFor="contact-name" className="text-cyan-300 mb-1">"name": <span aria-hidden="true" className="text-white">value,</span></label>
+                            <input type="text" id="contact-name" name="name" className="bg-[#2d2d2d] border border-gray-600 rounded p-2 text-orange-300 focus:border-cyan-400 outline-none font-mono" placeholder="<input-string>" />
                           </div>
                           <div className="flex flex-col">
-                            <label className="text-cyan-300 mb-1">"phone": <span className="text-white">value,</span></label>
-                            <input type="text" name="phone" className="bg-[#2d2d2d] border border-gray-600 rounded p-2 text-orange-300 focus:border-cyan-400 outline-none font-mono" placeholder="<input-string>" />
+                            <label htmlFor="contact-phone" className="text-cyan-300 mb-1">"phone": <span aria-hidden="true" className="text-white">value,</span></label>
+                            <input type="text" id="contact-phone" name="phone" className="bg-[#2d2d2d] border border-gray-600 rounded p-2 text-orange-300 focus:border-cyan-400 outline-none font-mono" placeholder="<input-string>" />
                           </div>
                         </div>
 
                         <div className="flex flex-col">
-                          <label className="text-cyan-300 mb-1">"email": <span className="text-white">value,</span></label>
-                          <input type="email" name="email" className="bg-[#2d2d2d] border border-gray-600 rounded p-2 text-orange-300 focus:border-cyan-400 outline-none font-mono" placeholder="<input-string>" />
+                          <label htmlFor="contact-email" className="text-cyan-300 mb-1">"email": <span aria-hidden="true" className="text-white">value,</span></label>
+                          <input type="email" id="contact-email" name="email" className="bg-[#2d2d2d] border border-gray-600 rounded p-2 text-orange-300 focus:border-cyan-400 outline-none font-mono" placeholder="<input-string>" />
                         </div>
 
                         <div className="flex flex-col">
-                          <label className="text-cyan-300 mb-1">"message": <span className="text-white">value</span></label>
-                          <textarea name="message" rows="4" className="bg-[#2d2d2d] border border-gray-600 rounded p-2 text-orange-300 focus:border-cyan-400 outline-none font-mono" placeholder="<textarea-string>"></textarea>
+                          <label htmlFor="contact-message" className="text-cyan-300 mb-1">"message": <span aria-hidden="true" className="text-white">value</span></label>
+                          <textarea id="contact-message" name="message" rows="4" className="bg-[#2d2d2d] border border-gray-600 rounded p-2 text-orange-300 focus:border-cyan-400 outline-none font-mono" placeholder="<textarea-string>"></textarea>
                         </div>
 
                         <button className="flex items-center justify-center gap-2 py-3 mt-4 bg-green-700/20 border border-green-600 text-green-400 hover:bg-green-700/40 rounded transition-all group">

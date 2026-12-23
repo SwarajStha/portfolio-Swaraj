@@ -131,7 +131,7 @@ const ProjectEditorModal = ({ project, isOpen, onRequestClose }) => {
                             <div className="max-w-3xl mx-auto space-y-6">
                                 {/* H1 Title */}
                                 <div>
-                                    <h1 className="text-3xl font-bold text-blue-400 mb-2"># {project.title}</h1>
+                                    <h2 className="text-3xl font-bold text-blue-400 mb-2"># {project.title}</h2>
                                     <div className="h-0.5 w-full bg-gray-700"></div>
                                 </div>
 
@@ -249,7 +249,7 @@ const ProjectEditorModal = ({ project, isOpen, onRequestClose }) => {
                                             </a>
                                         ) : (
                                             // No GitHub link
-                                            <span className="text-gray-500 italic flex items-center gap-2">
+                                            <span className="text-gray-400 italic flex items-center gap-2">
                                                 [<FaGithub size={12} /> Private Repository]
                                             </span>
                                         )}
