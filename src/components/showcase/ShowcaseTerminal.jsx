@@ -50,7 +50,7 @@ const ShowcaseTerminal = ({ project, showcase, onExpand }) => {
         <div>
           <span className="text-purple-400">Status:</span>
           <span className={`ml-2 font-bold ${STATUS_COLORS[showcase.status] || "text-gray-300"}`}>[{showcase.status}]</span>
-          <span className="ml-2 text-gray-500">- {showcase.statusNote}</span>
+          <span className="ml-2 text-gray-400">- {showcase.statusNote}</span>
         </div>
         <div>
           <span className="text-purple-400">Technologies:</span>

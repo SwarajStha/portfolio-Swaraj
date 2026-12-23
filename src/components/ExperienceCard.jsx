@@ -23,11 +23,11 @@ const ExperienceCard = ({ experience, onSelect, isHead = false, branchColor }) =
       </div>
 
       {/* Terminal Permissions Header */}
-      <div className="font-mono text-[10px] sm:text-xs text-gray-500 mb-3 border-b border-gray-800 pb-2 overflow-x-auto whitespace-nowrap scrollbar-hide">
+      <div className="font-mono text-[10px] sm:text-xs text-gray-400 mb-3 border-b border-gray-800 pb-2 overflow-x-auto whitespace-nowrap scrollbar-hide">
         <span className="mr-3">drwxr-xr-x</span>
         <span className="mr-3 text-cyan-600">swaraj</span>
         <span className="mr-3 text-gray-400">{experience.terminalGroup}</span>
-        <span className="mr-3 text-gray-500">{experience.terminalDate}</span>
+        <span className="mr-3 text-gray-400">{experience.terminalDate}</span>
       </div>
 
       {/* Git Header */}

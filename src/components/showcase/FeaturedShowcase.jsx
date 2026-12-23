@@ -76,7 +76,7 @@ const FeaturedShowcase = ({ projects, activeId, onSelect, onOpen }) => {
       <div className="mb-12 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-sm md:text-base">
         <span className="font-bold text-green-400">swaraj@portfolio:~/featured$</span>
         <span className="text-gray-300">ls</span>
-        <div role="tablist" aria-label="Featured projects" className="flex flex-wrap gap-2" onKeyDown={onTabKeyDown}>
+        <div role="tablist" aria-label="Featured projects" className="flex flex-wrap gap-x-2 gap-y-3" onKeyDown={onTabKeyDown}>
           {projects.map((p, i) => {
             const Icon = DEVICE_ICONS[p.showcase.device];
             const selected = p.id === project.id;
@@ -91,7 +91,7 @@ const FeaturedShowcase = ({ projects, activeId, onSelect, onOpen }) => {
                 aria-controls="showcase-panel"
                 tabIndex={selected ? 0 : -1}
                 onClick={() => selectTab(i)}
-                className={`flex items-center gap-2 rounded px-3 py-1.5 transition-all duration-200 ${selected
+                className={`relative flex items-center gap-2 rounded px-3 py-1.5 transition-all duration-200 after:absolute after:inset-x-0 after:-inset-y-1.5 ${selected
                   ? "border border-cyan-500/50 bg-blue-500/20 text-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.3)]"
                   : "border border-transparent text-gray-300 hover:bg-white/5 hover:text-white"
                   }`}
@@ -132,11 +132,11 @@ const FeaturedShowcase = ({ projects, activeId, onSelect, onOpen }) => {
           </div>
 
           {screens.length > 1 && (
-            <div className="mt-10 flex items-center gap-3 font-mono text-xs text-gray-200">
-              <button type="button" onClick={prev} aria-label="Previous screen" className="rounded-full p-2 hover:bg-white/10">
+            <div className="mt-8 flex items-center gap-1 font-mono text-xs text-gray-200">
+              <button type="button" onClick={prev} aria-label="Previous screen" className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10">
                 <FaChevronLeft size={12} />
               </button>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center">
                 {screens.map((s, i) => (
                   <button
                     key={s.video || s.src}
@@ -144,16 +144,16 @@ const FeaturedShowcase = ({ projects, activeId, onSelect, onOpen }) => {
                     onClick={() => setIndex(i)}
                     aria-label={`Show ${s.label || `screen ${i + 1}`}`}
                     aria-current={i === index}
-                    className="flex h-6 items-center"
+                    className="flex h-11 items-center px-[3px]"
                   >
                     <span className={`block h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-5 bg-cyan-400" : "w-1.5 bg-white/40 hover:bg-white/70"}`} />
                   </button>
                 ))}
               </div>
-              <button type="button" onClick={next} aria-label="Next screen" className="rounded-full p-2 hover:bg-white/10">
+              <button type="button" onClick={next} aria-label="Next screen" className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10">
                 <FaChevronRight size={12} />
               </button>
-              {screens[index].label && <span className="min-w-[6rem] text-gray-300">{screens[index].label}</span>}
+              {screens[index].label && <span className="ml-2 min-w-[6rem] text-gray-300">{screens[index].label}</span>}
             </div>
           )}
         </div>
