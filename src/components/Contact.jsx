@@ -126,12 +126,12 @@ const Contact = () => {
                             <p>
                               <span className="text-blue-400">const</span> <span className="text-yellow-300">swaraj</span> = <span className="text-blue-400">new</span> <span className="text-green-400">Developer</span>({`{`}
                               <br />
-                              &nbsp;&nbsp;<span className="text-cyan-300">education</span>: [<span className="text-orange-300">"Management & Digital Technologies"</span>],
+                              &nbsp;&nbsp;<span className="text-cyan-300">education</span>: [<span className="text-orange-300">"Management & Digital Technology"</span>],
                               <br />
                               <br />
                               &nbsp;&nbsp;<span className="text-cyan-300">experience</span>: <span className="text-orange-300">"SideStream (Fullstack Dev), CBSA (Database Dev), SMU (TA)"</span>,
                               <br />
-                              &nbsp;&nbsp;<span className="text-cyan-300">passion</span>: <span className="text-orange-300">"Streamlining efficiency & debugging"</span>
+                              &nbsp;&nbsp;<span className="text-cyan-300">passion</span>: <span className="text-orange-300">"Turning manual processes into simple tools"</span>
                               <br />
                               {`}`});
                             </p>
@@ -141,10 +141,10 @@ const Contact = () => {
                               swaraj.<span className="text-yellow-300">getSkills</span>().<span className="text-yellow-300">forEach</span>(skill ={`>`} console.<span className="text-yellow-300">log</span>(skill));
                             </div>
                             <div className="mt-2 pl-4 border-l-2 border-gray-700 text-gray-400 text-xs italic">
-                              {`> "Efficient Problem Solver"`}<br />
-                              {`> "Strong Analytical Skills"`}<br />
-                              {`> "Adaptable & Quick Learner"`}<br />
-                              {`> "Proven Work Ethic"`}
+                              {`> "Cut 14 files down to 2 at CBSA"`}<br />
+                              {`> "Led a 7-person team building GTMAgent"`}<br />
+                              {`> "Ran Stable Diffusion on a 6 GB laptop GPU"`}<br />
+                              {`> "Ships features to a production ERP every week"`}
                             </div>
                           </div>
                         </div>

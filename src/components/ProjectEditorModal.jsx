@@ -69,7 +69,7 @@ const ProjectEditorModal = ({ project, isOpen, onRequestClose }) => {
                         </div>
                     </div>
                     <div className="text-gray-400 text-xs text-center flex-1 truncate px-4">
-                        {project.title.replace(/\s+/g, '-').toLowerCase()} — README.md — Visual Studio Code
+                        {project.title.replace(/\s+/g, '-').toLowerCase()} - README.md - Visual Studio Code
                     </div>
                     <div className="flex items-center text-gray-400 gap-3 mr-2">
                         <VscLayoutSidebarLeft className="cursor-pointer hover:text-white" />

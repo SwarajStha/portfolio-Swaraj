@@ -39,7 +39,7 @@ const techSections = [
       {
         name: "React",
         icon: "/images/reactL.webp",
-        description: "Building dynamic front-end applications.",
+        description: "Front-end apps, including this site.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(97,218,251,0.7)]",
         proficiency: 90,
         date: "Mar 15 2021",
@@ -100,7 +100,7 @@ const techSections = [
       {
         name: "Java",
         icon: "/images/java.png",
-        description: "Robust, object-oriented programming.",
+        description: "Object-oriented programming; helped students debug it as a TA.",
         glowColor: "hover:drop-shadow-[0_0_12px_rgba(237,30,36,0.7)]",
         proficiency: 75,
         date: "Sep 01 2020",

@@ -33,20 +33,20 @@ const projectData = [
       "/images/Class_Scheduler(3).webp",
       "/images/Class_Scheduler(5).webp",
     ],
-    description: `The CourseNotes project is a native Android application designed as a comprehensive academic organizer for students. By integrating course scheduling, note-taking with photo capabilities, and a filterable image gallery, it serves as an all-in-one digital companion for managing university or college coursework.
+    description: `CourseNotes is a native Android app: an academic organizer for students, with a class schedule, photo notes and a filterable gallery in one place.
 
 ## Project Overview
-Developed as a mobile-first "Course Notes & Schedule Manager," this application provides students with a structured way to keep track of their class schedules, capture and organize visual notes (like whiteboard snapshots or textbook pages), and easily retrieve information. It modernizes traditional academic planning by combining scheduling and note-taking into a single, cohesive platform, designed with a clean, Material Design 3 interface that adapts to both light and dark modes.
+Developed as a mobile-first "Course Notes & Schedule Manager," this application provides students with a structured way to keep track of their class schedules, capture and organize visual notes (like whiteboard snapshots or textbook pages), and easily retrieve information. The interface follows Material Design 3 and adapts to both light and dark modes.
 
 ## What the Program Does
 - **Course Scheduling**: Allows users to create, edit, and delete their course schedules. Details include course name, semester, class days (Monday-Friday), and start/end times using interactive time pickers.
 - **Photo Note-Taking**: Features an in-app camera function for taking pictures relevant to courses. Users can capture images directly and associate them with a specific class.
 - **Centralized Photo Gallery**: Provides a dedicated gallery to view all captured photos. This gallery can be filtered by course, allowing a student to quickly find all notes for a specific class like "Calculus II" or "Organic Chemistry."
 - **Photo Filtering System**: Implements an advanced filtering mechanism within the photo gallery. Users can apply filters such as "High Contrast" and "Black & White" to enhance the readability of captured text or diagrams, making notes easier to study from.
-- **Intuitive Navigation**: Utilizes a modern bottom navigation bar for seamless switching between the three main sections: Camera, Schedule, and Gallery.
+- **Bottom Navigation**: Switches between the three main sections: Camera, Schedule, and Gallery.
 
 ## Main Algorithm & Logic
-The core of the application is built around the Android Jetpack architecture components, ensuring a robust and maintainable structure.
+Built on the Android Jetpack architecture components.
 
 - **Data Persistence (Room)**: Course schedules and photo metadata (URI and associated course) are stored in a local SQLite database managed by the Room Persistence Library. This enables offline access and reliable data management.
 - **UI/Data Separation (MVVM)**: The Model-View-ViewModel architectural pattern is employed.
@@ -59,7 +59,7 @@ The core of the application is built around the Android Jetpack architecture com
     - **Coil**: Used for efficient image loading and asynchronous filter application.
 
 ## Technical Components & Technologies
-- **Core Language**: Kotlin — Chosen for its modern features and Android interoperability.
+- **Core Language**: Kotlin, chosen for its modern features and Android interoperability.
 - **Architecture**: Android Jetpack Suite (MVVM, Room, ViewModel, LiveData, Navigation, Coroutines).
 - **User Interface**: Material Components (Material 3), XML Layouts (ConstraintLayout), RecyclerView, View Binding.
 - **Environment**: Built using Android Studio and Gradle for native Android devices.`,
@@ -292,7 +292,7 @@ The project evolved from a slow Python baseline to a high-performance GPU-accele
 
 - **Core Language**: Python.
 - **Acceleration (JIT)**: Numba JIT Compiler translates critical numerical loops (like energy calculations) into optimized machine code, bypassing Python's interpreter overhead.
-- **Massive Parallelism (CUDA)**: Utilizes NVIDIA CUDA and CuPy to offload edge-intersection tasks to the GPU. Each GPU thread calculates intersections for a single edge against all others in parallel, achieving significant speedups over CPU-based methods.
+- **Massive Parallelism (CUDA)**: Uses NVIDIA CUDA and CuPy to offload edge-intersection tasks to the GPU. Each GPU thread calculates intersections for a single edge against all others in parallel, achieving significant speedups over CPU-based methods.
 - **Spatial Optimization**: Uniform Grid Spatial Hashing is used to reduce the number of necessary crossing checks during the evaluation of energy changes (ΔE).
 
 ## Future Outlook
@@ -317,7 +317,7 @@ The project aims to integrate Reinforcement Learning (RL) models to optimize nod
 This project, developed for the Campus Challenge - Successful Investing with AI and Large Language Models, evaluates whether LLM-generated sentiment scores from financial news can predict stock returns and generate statistically significant alpha after controlling for established risk factors.
 
 ## Project Overview
-The Sentiment-Based Trading Strategy Framework implements a comprehensive quantitative finance pipeline that transforms financial news headlines into actionable trading signals. Using a novel multi-persona prompting approach, the system constructs long-short portfolios and validates performance through rigorous factor model analysis (CAPM, Fama-French 3/5-Factor), cross-sectional regressions (Fama-MacBeth), and transaction cost sensitivity analysis. The framework achieved **+14.95% cumulative return over 6 months (32.73% annualized)** with **+35.48% gross alpha** and **t=3.50*** cross-sectional significance, demonstrating economically viable outperformance beyond traditional risk factors.
+The Sentiment-Based Trading Strategy Framework implements a quantitative finance pipeline that transforms financial news headlines into actionable trading signals. Using a multi-persona prompting approach, the system constructs long-short portfolios and validates performance through rigorous factor model analysis (CAPM, Fama-French 3/5-Factor), cross-sectional regressions (Fama-MacBeth), and transaction cost sensitivity analysis. The framework achieved **+14.95% cumulative return over 6 months (32.73% annualized)** with **+35.48% gross alpha** and **t=3.50*** cross-sectional significance, demonstrating economically viable outperformance beyond traditional risk factors.
 
 ## Performance Metrics:
 - **+14.95% cumulative return** over 6 months (weekly value-weighted long-short)
@@ -344,7 +344,7 @@ Evaluates economic viability under realistic implementation costs (10/20/50 basi
 **Cross-Sectional Testing:**
 Implements Fama-MacBeth methodology running monthly/weekly cross-sectional regressions to test if sentiment predicts returns across stocks, not just within portfolios. Computes time-series averages of slopes with Newey-West standard errors for significance testing.
 
-**Comprehensive Visualization:**
+**Visualization:**
 Generates 24 publication-quality charts (300 DPI): cumulative returns, drawdown analysis, rolling Sharpe ratios, alpha comparisons, factor exposures, gross vs net alpha, Fama-MacBeth slopes, and integrated dashboards.
 
 ## Core Methodology: Multi-Persona Prompting & Factor Decomposition
@@ -395,12 +395,12 @@ Three-stage workflow per time scale:
 
 **Portfolio Analytics:**
 - **Backtesting Engine** (portfolio_backtest.py): Quintile-based construction, 4 configuration testing (weekly/monthly × equal/value), long/short/long-short returns, Sharpe/drawdown/volatility metrics
-- **Factor Analysis** (factor_alpha.py): 36-regression suite with comprehensive 8-section interpretations (α magnitude, model comparison, stability, factor exposures, leg breakdown, strategy insights, assessment)
+- **Factor Analysis** (factor_alpha.py): 36-regression suite with 8-section interpretations (α magnitude, model comparison, stability, factor exposures, leg breakdown, strategy insights, assessment)
 - **Cost Analysis** (transaction_cost_analysis.py): Turnover-based cost modeling under 3 scenarios with net alpha calculation
 - **Cross-Sectional** (fama_macbeth.py): Period assignment, slope extraction, mean testing with detailed interpretations
 
 **Visualization Suite:**
-- **Matplotlib/Seaborn**: 24-chart comprehensive visualization (cumulative returns, drawdowns, rolling Sharpe, alpha comparisons, R², factor betas, gross vs net, FM slopes, dashboards)
+- **Matplotlib/Seaborn**: 24-chart visualization (cumulative returns, drawdowns, rolling Sharpe, alpha comparisons, R², factor betas, gross vs net, FM slopes, dashboards)
 - **4-Panel Diagnostic Plots**: Raw time-series, z-score normalized, scatter with regression, rolling correlation per ticker
 - **Professional Styling**: Color-coded strategies (green/red/blue for long/short/long-short), 300 DPI publication quality, UTF-8 Unicode support for mathematical symbols
 
@@ -419,8 +419,8 @@ Parallel pipelines for daily (event-driven) and monthly (trend-focused) with ada
 **Prompt Evolution Framework:**
 8 prompt versions (v1-v8) with structured progression: v1-v3 (initial experiments) → v4 (persona breakthrough) → v5 (balanced examples, regime variants) → v6 (tag-enhanced) → v7 (refined) → v8 (FINAL optimized). Flexible parser supports all versions without code changes, enabling systematic A/B testing.
 
-**Comprehensive Documentation:**
-- **README.md**: 800-line comprehensive guide with directory structure, component descriptions, workflow instructions
+**Documentation:**
+- **README.md**: 800-line guide with directory structure, component descriptions, workflow instructions
 - **Executive_Summary.md**: 50+ page analytical report with methodology, results, discussion, limitations
 - **Criticisms.md**: 18 major limitations including LLM bias, data quality, statistical concerns, market dynamics
 - **Data_Cleaning_Methodology.md**: Detailed extraction logic, validation stages, quality metrics
@@ -451,7 +451,7 @@ Created adaptive regex parser supporting persona-based, simple, and tag-enhanced
 **Temporal Causality Enforcement:**
 Implemented time-offset logic (+1 day/month via timedelta/DateOffset) ensuring sentiment precedes returns measurement, eliminating look-ahead bias in predictive testing.
 
-**Robust Statistical Inference:**
+**Statistical Inference:**
 Applied Newey-West HAC standard errors (10 lags) to account for autocorrelation/heteroskedasticity in daily financial returns, preventing inflated t-statistics and false significance.
 
 **Data Validation Pipeline:**
@@ -484,11 +484,11 @@ The framework establishes foundation for advanced quantitative finance research:
       "/images/PROMPTIST(1).webp",
       "/images/PROMPTIST(2).png",
     ],
-    description: `The Promptist Reproduction project is a machine learning application that successfully replicates Microsoft Research's **Promptist** model—a reinforcement learning-based prompt optimizer—on consumer-grade hardware with significant VRAM constraints. This project demonstrates advanced optimization techniques for running large language models and diffusion models sequentially on limited GPU memory.
+    description: `The Promptist Reproduction project is a machine learning application that successfully replicates Microsoft Research's **Promptist** model (a reinforcement learning-based prompt optimizer) on consumer-grade hardware with significant VRAM constraints. This project demonstrates advanced optimization techniques for running large language models and diffusion models sequentially on limited GPU memory.
 
   ## Project Overview
 
-  Developed as a comprehensive reproduction study for a Machine Learning course, this application tackles the challenge of running state-of-the-art AI models (GPT-2 based text optimizer + Stable Diffusion image generator) on a laptop GPU with only 6GB VRAM. The original Microsoft implementation required high-end server hardware and outdated dependencies incompatible with modern Windows systems and RTX 40-series GPUs. This reproduction modernizes the entire stack while implementing aggressive memory management strategies to enable local, offline inference.
+  Developed as a reproduction study for a Machine Learning course, this application tackles the challenge of running state-of-the-art AI models (GPT-2 based text optimizer + Stable Diffusion image generator) on a laptop GPU with only 6GB VRAM. The original Microsoft implementation required high-end server hardware and outdated dependencies incompatible with modern Windows systems and RTX 40-series GPUs. This reproduction modernizes the entire stack while implementing aggressive memory management strategies to enable local, offline inference.
 
   ## What the Program Does
 
@@ -496,7 +496,7 @@ The framework establishes foundation for advanced quantitative finance research:
 
   **Image Generation Pipeline**: Generates side-by-side comparison images using Stable Diffusion v1.5, showing the visual difference between baseline (original prompt) and optimized prompt outputs. This provides empirical validation of the prompt optimization quality.
 
-  **Memory-Constrained Execution**: Implements a sophisticated two-phase pipeline with explicit VRAM management. Phase 1 loads the 8-bit quantized Promptist model for text optimization, then completely unloads it. Phase 2 loads Stable Diffusion in float16 precision for image generation—all within a 6GB memory budget.
+  **Memory-Constrained Execution**: Implements a two-phase pipeline with explicit VRAM management. Phase 1 loads the 8-bit quantized Promptist model for text optimization, then completely unloads it. Phase 2 loads Stable Diffusion in float16 precision for image generation, all within a 6GB memory budget.
 
   **Batch Processing**: Supports batch evaluation across diverse prompt categories (Fantasy, Cyberpunk, Nature, etc.) with automated prompt extraction to JSON and reproducible image generation from saved prompt pairs.
 
@@ -524,28 +524,28 @@ The framework establishes foundation for advanced quantitative finance research:
 
   ## Technical Components & Technologies
 
-  **Core Language**: Python 3.11 — Required for compatibility with PyTorch 2.6 and modern CUDA toolkits.
+  **Core Language**: Python 3.11, required for compatibility with PyTorch 2.6 and modern CUDA toolkits.
 
-  **Deep Learning Framework**: PyTorch 2.6.0+cu124 — Upgraded from the original PyTorch 1.x to support NVIDIA RTX 40-series GPUs and CUDA 12.4.
+  **Deep Learning Framework**: PyTorch 2.6.0+cu124, upgraded from the original PyTorch 1.x to support NVIDIA RTX 40-series GPUs and CUDA 12.4.
 
-  **Model Optimization**: BitsAndBytes 0.49.1 — Enables 8-bit quantization on Windows, a feature previously limited to Linux systems.
+  **Model Optimization**: BitsAndBytes 0.49.1, which enables 8-bit quantization on Windows, a feature previously limited to Linux systems.
 
   **NLP & Generation**: 
-  - Hugging Face Transformers — For loading and running the GPT-2 based Promptist model
-  - TRLX (Patched) — Reinforcement learning library for prompt optimization inference
+  - Hugging Face Transformers: For loading and running the GPT-2 based Promptist model
+  - TRLX (Patched): Reinforcement learning library for prompt optimization inference
 
   **Image Generation**: 
-  - Hugging Face Diffusers (Patched) — For Stable Diffusion v1.5 pipeline
-  - Stable Diffusion v1.5 — Text-to-image generation model
+  - Hugging Face Diffusers (Patched): For Stable Diffusion v1.5 pipeline
+  - Stable Diffusion v1.5: Text-to-image generation model
 
   **Environment**: Windows 10/11 with NVIDIA CUDA 12.4, developed using PowerShell automation scripts for reproducible setup.
 
   **Custom Scripts**:
-  - reproduce_results_v2.py — Inference verification with 8-bit loading
-  - generate_report_images.py — End-to-end pipeline with VRAM management
-  - batch_test_v2.py — Batch image generation from JSON prompt pairs
-  - setup_env.ps1 — Automated environment installation
-  - export_report.py — Report conversion to PDF/HTML formats`,
+  - reproduce_results_v2.py: Inference verification with 8-bit loading
+  - generate_report_images.py: End-to-end pipeline with VRAM management
+  - batch_test_v2.py: Batch image generation from JSON prompt pairs
+  - setup_env.ps1: Automated environment installation
+  - export_report.py: Report conversion to PDF/HTML formats`,
     tech: ["Python", "PyTorch (CUDA 12.4)", "BitsAndBytes (8-bit Quantization)", "Hugging Face Transformers & Diffusers", "Stable Diffusion v1.5", "GPT-2 (Microsoft Promptist)", "TRLX (Reinforcement Learning)"],
     githubLink: ['https://github.com/SwarajStha/PROMPTIST_reproduction', 'https://github.com/microsoft/LMOps/tree/main/promptist'],
     liveLink: '',
@@ -603,21 +603,20 @@ Built when online learning became the norm, this "Online Class Face-Tracker" act
       "/images/portfolio-Swaraj(2).webp",
       "/images/portfolio-Swaraj(3).webp",
     ],
-    description: `This interactive developer portfolio serves as a central hub for my professional identity, uniquely designed to mimic a sophisticated command-line interface while maintaining modern web standards. It balances a distinct "hacker" aesthetic with intuitive UX patterns.
-
-## Project Overview
-More than just a static resume, this application demonstrates my frontend engineering capabilities through complex, custom-built components. It provides an immersive "Operating System" feel, complete with window management, terminal commands, and responsive layouts that adapt the terminal metaphor to mobile devices.
+    description: `My portfolio, designed to feel like a developer's desktop: a terminal for skills, a git graph for work experience and a code editor for the About page.
 
 ## Key Features
-- **Terminal-Core Design:** Custom styled components featuring "drwxr-xr-x" file permissions, git branch status indicators, and commit hash metadata to create an authentic developer environment.
-- **Interactive Workspace:** Features a draggable "About Me" window and an interactive "Technologies" terminal that visualizes skill proficiency through animated progress bars.
-- **Dynamic Content Engine:** Utilizes a custom Bento-grid layout for project showcases and photography, integrated with a deep-dive modal system for detailed content presentation.
-- **Responsive Architecture:** Fully fluid design that seamlessly translates the desktop terminal experience to touch interfaces without losing the core aesthetic identity.
+- **Featured Projects:** Three projects shown on the device they were built for: a phone, a laptop and a VR headset.
+- **Experience Graph:** Roles drawn as commits on a git graph, with branches that fork and merge as jobs start and end.
+- **Technologies Terminal:** A window you can expand and, on desktop, drag. Each entry opens to show proficiency and a short description.
+- **About Editor:** A code editor window with a bio, a contact form and a second tab to find.
+- **Phone Layout:** Every section adapts to small screens and touch.
 
 ## Technical Architecture
-- **Component-Driven:** Built with a modular React architecture, separating concerns between layout engines (Grids, Modals) and presentation layers (Cards, Terminals).
-- **Utility-First Styling:** Heavily leverages Tailwind CSS for rapid, consistent styling, utilizing custom utility classes for glassmorphism effects and complex 3D shadows.
-- **Performance Optimized:** Uses Vite for lightning-fast HMR and optimized production builds, ensuring the animation-heavy interface remains performant on all devices.`,
+- **Components:** React components, with the same card and pop-up patterns reused across sections.
+- **Styling:** Tailwind CSS.
+- **Build:** Vite, with WebP images that load as you scroll to them.
+- **Deployment:** DigitalOcean App Platform, deployed automatically from the main branch.`,
     tech: ["React", "Tailwind CSS", "Vite", "React Icons", "React Modal"],
     githubLink: "https://github.com/SwarajStha/portfolio-Swaraj",
     liveLink: "https://swarajshrestha.tech",

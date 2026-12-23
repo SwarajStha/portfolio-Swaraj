@@ -44,7 +44,7 @@ const experienceData = [
     terminalDate: "December24",
     details: [
       "Languages used: VBA and SQL",
-      "Developed robust database that has demonstrated remarkable success in streamlining data input processes, enhancing user interfaces, fortifying data integrity, whilst decreasing the number of separate files required from 14 to 2.",
+      "Built a database that cut the number of separate files staff worked with from 14 to 2, making data entry simpler and the data more reliable.",
       "Acted as the primary technical liaison across teams; created input screens, user manuals, queries, reports, and data visualizations so non-technical staff could use and trust the system.",
     ],
   },
@@ -62,7 +62,6 @@ const experienceData = [
       "Advanced Computer Programming and Problem-Solving (January 2024 – April 2024); Introduction to Computers and Programming (September 2023 – December 2023, September 2022 – December 2022)",
       "Helped students debug their Java code and evaluated their submissions, building the habit of quickly reading and fixing unfamiliar code.",
       "Marked submissions from 119 students across three terms (56 in 2022, 36 in 2023, 27 in 2024).",
-      "Refined problem-solving skills while deciphering a student’s approach to the problem presented.",
     ],
   },
   {
@@ -76,10 +75,8 @@ const experienceData = [
     terminalGroup: "SMU",
     terminalDate: "December23",
     details: [
-      "Organized, examined, and analyzed data for the SMUworks program to draw conclusions regarding trends.",
-      "Part of the SMUworks Steering Committee to advocate for the students’ side and based on past SMUworks records.",
-      "Oversaw all tasks related to the program ensuring that the 40+ positions we funded each term ran smoothly.",
-      "Conducted comprehensive mid-term assessments of SMUworks grant recipients and student employees funded by these grants, ensuring adherence to grant objectives and performance standards.",
+      "Oversaw the program's 40+ funded positions each term, including mid-term assessments of grant recipients and student employees.",
+      "Analyzed program data for trends and represented students on the SMUworks Steering Committee.",
     ],
   },
   {
@@ -93,8 +90,7 @@ const experienceData = [
     terminalGroup: "SMU",
     terminalDate: "April24",
     details: [
-      "Improved leadership skills by disseminating information by updating the residents (22-floor members (2022), 35-floor members (2023)) on the most current information regarding the university and the facilities available, organizing floor events to help the residents socialize better, bringing forth a feeling of togetherness among the floor members, and since most students are first years – nurturing growth both academically and mentally by becoming an example.",
-      "Mentoring new student leaders.",
+      "Kept 22–35 floor residents (mostly first-years) informed, organized community events, and mentored new student leaders.",
     ],
   },
   {
@@ -108,9 +104,8 @@ const experienceData = [
     terminalGroup: "SMU",
     terminalDate: "April23",
     details: [
-      "Evaluated, corrected, and gave feedback to 59 students regarding their quizzes and submissions.",
-      "Adapted communication strategies to ensure comprehensive understanding of complex concepts.",
-      "Polished analytics skills by observing diverse student approaches to problem-solving.",
+      "Graded quizzes and assignments for 59 students and gave each of them feedback.",
+      "Adjusted explanations to how each student approached a problem.",
     ],
   },
   {
@@ -125,8 +120,8 @@ const experienceData = [
     terminalDate: "April22",
     details: [
       "Social Sciences and Humanities Research Council COVID Partnership Engagement Grant NSIE Project",
-      "Creating a website to show the professor’s works, current projects, and the teams working on the projects utilizing skills in layout design and understanding of web design practices using the WIX platform.",
-      "Collected and analyzed raw data of interviews to organize the qualitative data gathered which allowed visualization of the amount of usable data and recognize the category in need of data.",
+      "Worked on a WIX site presenting the professor’s work, current projects and project teams.",
+      "Organized raw interview data into categories, showing how much was usable and where more was needed.",
     ],
   },
   {
@@ -141,9 +136,9 @@ const experienceData = [
     terminalDate: "August21",
     details: [
       "Nova Scotia International Student (NSIS) Project",
-      "Analyzed and categorized relevant research articles and summarized finding for each theme.",
+      "Sorted relevant research articles by theme and summarized the findings for each.",
       "Collected information on the research topic and edited a book chapter for a Sociology textbook.",
-      "Aided in creating a training manual for a general Scoping Review process of research to help students conduct their own research.",
+      "Helped write a training manual on scoping reviews, so students could run their own.",
     ],
   },
   {
