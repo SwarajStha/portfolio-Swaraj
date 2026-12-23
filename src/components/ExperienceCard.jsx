@@ -15,7 +15,6 @@ const ExperienceCard = ({ experience, onSelect, isHead = false, branchColor }) =
 
   return (
     <div
-      onClick={onSelect}
       className="relative w-full p-6 bg-gray-900/40 backdrop-blur-md border border-slate-700 rounded-lg shadow-xl cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:border-cyan-500/50 group"
     >
       {/* Status Tag (Absolute Top Right) */}
@@ -48,7 +47,10 @@ const ExperienceCard = ({ experience, onSelect, isHead = false, branchColor }) =
       </div>
 
       <h3 className="text-xl font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors font-mono">
-        {experience.title}
+        {/* Stretched over the whole card, so the card opens from anywhere */}
+        <button type="button" onClick={onSelect} className="text-left outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-cyan-400">
+          {experience.title}
+        </button>
       </h3>
       <p className="text-md text-gray-300 mb-1">{experience.company}</p>
       <p className="text-sm text-gray-400 mb-2 italic">{experience.country}</p>

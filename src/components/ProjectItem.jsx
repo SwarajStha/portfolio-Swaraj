@@ -9,7 +9,6 @@ const ProjectItem = ({ title, img, tech, category, period, status, onSelect, onS
   const state = STATUS[status];
   return (
     <div
-      onClick={onSelect}
       className="group relative w-full bg-[#0f111a]/90 backdrop-blur-md rounded-lg shadow-xl shadow-gray-900 border border-gray-800 overflow-hidden cursor-pointer transition-all duration-300 hover:border-cyan-500/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] flex flex-col"
     >
       {/* Terminal Header */}
@@ -23,12 +22,9 @@ const ProjectItem = ({ title, img, tech, category, period, status, onSelect, onS
         {onShowFeatured && (
           <button
             type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onShowFeatured();
-            }}
+            onClick={onShowFeatured}
             title="Show in the featured showcase"
-            className="ml-auto mr-3 rounded border border-yellow-400/40 bg-yellow-400/10 px-2 py-0.5 font-mono text-[11px] text-yellow-300 transition-colors hover:bg-yellow-400/20"
+            className="relative z-10 ml-auto mr-3 rounded border border-yellow-400/40 bg-yellow-400/10 px-2 py-0.5 font-mono text-[11px] text-yellow-300 transition-colors hover:bg-yellow-400/20"
           >
             ★ featured ↑
           </button>
@@ -63,8 +59,11 @@ const ProjectItem = ({ title, img, tech, category, period, status, onSelect, onS
       {/* Info Footer */}
       <div className="p-4 flex-1 flex flex-col justify-between">
         <div>
-          <h3 className="text-lg md:text-xl font-bold text-gray-200 group-hover:text-cyan-400 transition-colors font-mono mb-2 truncate">
-            {title}
+          <h3 className="text-lg md:text-xl font-bold text-gray-200 group-hover:text-cyan-400 transition-colors font-mono mb-2">
+            {/* Stretched over the whole card, so the card opens from anywhere */}
+            <button type="button" onClick={onSelect} className="block w-full truncate text-left outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-cyan-400">
+              {title}
+            </button>
           </h3>
           <div className="flex flex-wrap gap-2 mb-3">
             {tech?.slice(0, 3).map((t, i) => (

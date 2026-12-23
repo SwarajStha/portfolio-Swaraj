@@ -51,13 +51,21 @@ const ProjectEditorModal = ({ project, isOpen, onRequestClose }) => {
             <div className="flex flex-col h-full font-sans text-sm text-gray-300 bg-[#1e1e1e]">
 
                 {/* Title Bar */}
-                <div className="h-8 bg-[#333333] flex items-center justify-between px-2 select-none">
+                <div className="h-10 bg-[#333333] flex items-center justify-between px-2 select-none">
                     <div className="flex items-center gap-2">
                         {/* Window Controls */}
-                        <div className="flex gap-1.5 ml-2">
-                            <button onClick={onRequestClose} className="w-3 h-3 rounded-full bg-red-500 hover:bg-red-600"></button>
-                            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                            <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                        <div className="flex gap-2 ml-2">
+                            <button
+                                type="button"
+                                onClick={onRequestClose}
+                                aria-label="Close project"
+                                title="Close"
+                                className="relative flex w-4 h-4 items-center justify-center rounded-full bg-red-500 text-red-950 outline-none transition hover:bg-red-400 hover:ring-2 hover:ring-red-300/60 focus-visible:ring-2 focus-visible:ring-white after:absolute after:-inset-3"
+                            >
+                                <FaTimes size={10} aria-hidden="true" />
+                            </button>
+                            <div className="w-4 h-4 rounded-full bg-yellow-500"></div>
+                            <div className="w-4 h-4 rounded-full bg-green-500"></div>
                         </div>
                     </div>
                     <div className="text-gray-400 text-xs text-center flex-1 truncate px-4">
@@ -107,7 +115,14 @@ const ProjectEditorModal = ({ project, isOpen, onRequestClose }) => {
                         <div className="flex bg-[#252526] h-9">
                             <div className="bg-[#1e1e1e] text-white px-3 py-2 text-xs border-t-2 border-blue-500 flex items-center gap-2 min-w-[120px]">
                                 <span className="text-blue-400">ℹ</span> README.md
-                                <FaTimes className="ml-auto hover:bg-gray-700 rounded p-0.5 cursor-pointer" onClick={onRequestClose} />
+                                <button
+                                    type="button"
+                                    onClick={onRequestClose}
+                                    aria-label="Close README.md"
+                                    className="relative ml-auto rounded p-0.5 hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 after:absolute after:-inset-2"
+                                >
+                                    <FaTimes aria-hidden="true" />
+                                </button>
                             </div>
                         </div>
 

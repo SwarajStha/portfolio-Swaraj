@@ -236,52 +236,54 @@ const TerminalProficiency = ({ title, data, bgColors = {}, isCollapsed = false, 
                                             return (
                                                 <div key={uniqueId} className="flex flex-col">
                                                     {/* Row 1: The 'Directory' Entry */}
-                                                    <div
-                                                        className="group flex items-center gap-2 md:gap-4 hover:bg-white/10 p-2 rounded-md cursor-pointer transition-all duration-200 ease-in-out border border-transparent hover:border-white/5"
+                                                    <button
+                                                        type="button"
+                                                        aria-expanded={!!expandedItems[uniqueId]}
+                                                        className="group flex w-full items-center gap-2 md:gap-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan-400 hover:bg-white/10 p-2 rounded-md cursor-pointer transition-all duration-200 ease-in-out border border-transparent hover:border-white/5"
                                                         onClick={() => toggleItem(uniqueId)}
                                                     >
                                                         {/* Toggle Icon & Permissions */}
-                                                        <div className="flex items-center gap-2 min-w-[140px] md:min-w-[180px]">
-                                                            <span className="text-gray-500 text-xs w-4 group-hover:text-gray-300 transition-colors">
+                                                        <span className="flex items-center gap-2 min-w-[140px] md:min-w-[180px]">
+                                                            <span aria-hidden="true" className="text-gray-500 text-xs w-4 group-hover:text-gray-300 transition-colors">
                                                                 {expandedItems[uniqueId] ? (
                                                                     <FaChevronDown />
                                                                 ) : (
                                                                     <FaChevronRight />
                                                                 )}
                                                             </span>
-                                                            <span className="text-purple-400 text-xs md:text-sm group-hover:text-purple-300 transition-colors duration-200">
+                                                            <span aria-hidden="true" className="text-purple-400 text-xs md:text-sm group-hover:text-purple-300 transition-colors duration-200">
                                                                 drwxr-xr-x
                                                             </span>
                                                             {/* Category as Group Name */}
                                                             <span className={`text-xs hidden sm:inline w-20 truncate opacity-70 ${bgColors[section.category] || 'text-gray-500'} group-hover:opacity-100 transition-opacity`}>
                                                                 {section.category}
                                                             </span>
-                                                        </div>
+                                                        </span>
 
                                                         {/* Size/Date */}
-                                                        <div className="text-gray-500 text-xs hidden md:block min-w-[80px] group-hover:text-gray-300 transition-colors">
+                                                        <span aria-hidden="true" className="text-gray-500 text-xs hidden md:block min-w-[80px] group-hover:text-gray-300 transition-colors">
                                                             4096
-                                                        </div>
-                                                        <div className="text-gray-500 text-xs hidden md:block min-w-[100px] group-hover:text-gray-300 transition-colors">
+                                                        </span>
+                                                        <span className="text-gray-500 text-xs hidden md:block min-w-[100px] group-hover:text-gray-300 transition-colors">
                                                             {tech.date || "Oct 25 10:24"}
-                                                        </div>
+                                                        </span>
 
                                                         {/* Name with Icon */}
-                                                        <div className="text-blue-400 font-bold flex-1 truncate group-hover:text-blue-300 group-hover:drop-shadow-[0_0_10px_rgba(96,165,250,0.8)] transition-all duration-200 flex items-center">
+                                                        <span className="text-blue-400 font-bold flex-1 truncate group-hover:text-blue-300 group-hover:drop-shadow-[0_0_10px_rgba(96,165,250,0.8)] transition-all duration-200 flex items-center">
                                                             {iconSrc ? (
                                                                 <img
                                                                     loading="lazy"
                                                                     decoding="async"
                                                                     src={iconSrc}
-                                                                    alt={tech.name}
+                                                                    alt=""
                                                                     className="w-4 h-4 mr-2 object-contain opacity-80 group-hover:opacity-100 transition-opacity"
                                                                 />
                                                             ) : (
                                                                 <span className="w-4 h-4 mr-2 shrink-0" aria-hidden="true" />
                                                             )}
                                                             <span>{tech.name}/</span>
-                                                        </div>
-                                                    </div>
+                                                        </span>
+                                                    </button>
 
                                                     {/* Row 2: Expanded Content */}
                                                     {expandedItems[uniqueId] && (

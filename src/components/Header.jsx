@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { AiOutlineHome } from "react-icons/ai";
 import { PiGraduationCap } from "react-icons/pi";
 import { FaCode } from "react-icons/fa";
@@ -9,6 +9,7 @@ import { ImCamera } from "react-icons/im";
 const Header = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [nav, setNav] = useState(false);
+    const menuButtonRef = useRef(null);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -22,6 +23,17 @@ const Header = () => {
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
+
+    useEffect(() => {
+        if (!nav) return;
+        const handleEscape = (e) => {
+            if (e.key !== "Escape") return;
+            setNav(false);
+            menuButtonRef.current?.focus();
+        };
+        window.addEventListener("keydown", handleEscape);
+        return () => window.removeEventListener("keydown", handleEscape);
+    }, [nav]);
 
     const handleNav = () => {
         setNav(!nav);
@@ -37,6 +49,8 @@ const Header = () => {
         { id: "about", name: "About", icon: BsPerson },
     ];
 
+    const menuBar = `block h-0.5 w-6 duration-300 ${isScrolled || nav ? "bg-white" : "bg-gray-800"}`;
+
     return (
         <nav
             className={`fixed top-0 w-full z-50 transition-all duration-300 ease-in-out ${isScrolled || nav
@@ -46,16 +60,18 @@ const Header = () => {
         >
             <div className="flex justify-between min-[850px]:justify-center items-center px-4 w-full">
                 {/* Mobile Hamburger Menu Icon */}
-                <div
+                <button
+                    ref={menuButtonRef}
+                    type="button"
                     onClick={handleNav}
-                    className="min-[850px]:hidden cursor-pointer z-[60] ml-auto p-2"
+                    aria-label={nav ? "Close menu" : "Open menu"}
+                    aria-expanded={nav}
+                    className="min-[850px]:hidden z-[60] ml-auto -my-1.5 flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400"
                 >
-                    <div className="space-y-1.5">
-                        <span className={`block w-8 h-0.5 bg-current transition-transform duration-300 ${nav ? 'rotate-45 translate-y-2' : ''} ${isScrolled || nav ? 'bg-white' : 'bg-gray-800'}`}></span>
-                        <span className={`block w-8 h-0.5 bg-current transition-opacity duration-300 ${nav ? 'opacity-0' : ''} ${isScrolled || nav ? 'bg-white' : 'bg-gray-800'}`}></span>
-                        <span className={`block w-8 h-0.5 bg-current transition-transform duration-300 ${nav ? '-rotate-45 -translate-y-2' : ''} ${isScrolled || nav ? 'bg-white' : 'bg-gray-800'}`}></span>
-                    </div>
-                </div>
+                    <span className={`${menuBar} transition-transform ${nav ? "translate-y-2 rotate-45" : ""}`}></span>
+                    <span className={`${menuBar} transition-opacity ${nav ? "opacity-0" : ""}`}></span>
+                    <span className={`${menuBar} transition-transform ${nav ? "-translate-y-2 -rotate-45" : ""}`}></span>
+                </button>
 
                 {/* Desktop Menu */}
                 <div className="hidden min-[850px]:flex justify-center items-center flex-wrap gap-4 min-[850px]:gap-8">
@@ -93,16 +109,6 @@ const Header = () => {
                     ))}
                 </div>
             ) : null}
-
-            {!nav && (
-                <div className="absolute top-4 right-4 min-[850px]:hidden z-50 p-2" onClick={handleNav}>
-                    <div className="space-y-1.5">
-                        <span className={`block w-6 h-0.5 ${isScrolled ? 'bg-white' : 'bg-gray-800'}`}></span>
-                        <span className={`block w-6 h-0.5 ${isScrolled ? 'bg-white' : 'bg-gray-800'}`}></span>
-                        <span className={`block w-6 h-0.5 ${isScrolled ? 'bg-white' : 'bg-gray-800'}`}></span>
-                    </div>
-                </div>
-            )}
         </nav>
     );
 };
