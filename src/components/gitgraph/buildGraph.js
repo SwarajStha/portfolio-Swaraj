@@ -22,13 +22,6 @@ export const formatMonth = (value) => {
   return `${names[value % 12]} ${Math.floor(value / 12)}`;
 };
 
-// Short, stable pseudo-hash for merge commits
-const pseudoHash = (text) => {
-  let h = 2166136261;
-  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-  return (h >>> 0).toString(16).padStart(8, "0").slice(0, 7);
-};
-
 export const BRANCH_COLORS = {
   main: "#e5e7eb",
   "feature/smu-academic": "#22d3ee",
@@ -45,7 +38,6 @@ export const buildGraph = (experiences, mainBranch = "main") => {
       type: "commit",
       exp,
       branch: exp.branch,
-      hash: exp.commitHash,
       start: parseMonth(startText),
       end: parseMonth(endText), // null = Present
       date: parseMonth(startText),
@@ -59,7 +51,7 @@ export const buildGraph = (experiences, mainBranch = "main") => {
       const own = commits.filter((c) => c.branch === branch);
       if (own.some((c) => c.end === null)) return null; // still open
       const date = Math.max(...own.map((c) => c.end));
-      return { type: "merge", branch, into: mainBranch, hash: pseudoHash(branch), date };
+      return { type: "merge", branch, into: mainBranch, date };
     })
     .filter(Boolean);
 

@@ -75,7 +75,7 @@ const GitGraphTimeline = ({ graph, onSelect }) => {
       )}
       {graph.rows.map((row, i) => (
         <div
-          key={`${row.type}-${row.hash}`}
+          key={row.type === "merge" ? `merge-${row.branch}` : `${row.exp.title}-${row.exp.year}`}
           ref={(el) => (rowRefs.current[i] = el)}
           className="absolute"
           style={{
@@ -92,7 +92,6 @@ const GitGraphTimeline = ({ graph, onSelect }) => {
             <ExperienceCard
               experience={row.exp}
               onSelect={() => onSelect(row.exp)}
-              isHead={i === graph.headIndex}
               branchColor={row.color}
             />
           )}

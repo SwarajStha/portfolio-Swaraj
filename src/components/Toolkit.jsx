@@ -1,17 +1,5 @@
 import { Fragment, useState } from "react";
-
-const ToolLogo = ({ tool, className }) =>
-  tool.Icon ? (
-    <tool.Icon aria-hidden="true" className={`shrink-0 ${className}`} />
-  ) : (
-    <img
-      src={tool.img}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      className={`shrink-0 object-contain ${tool.isDark ? "brightness-0 invert" : ""} ${className}`}
-    />
-  );
+import ToolLogo from "./ToolLogo";
 
 const Toolkit = ({ groups, initialTool, onOpenReference }) => {
   const [selectedName, setSelectedName] = useState(initialTool);
