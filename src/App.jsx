@@ -9,6 +9,13 @@ import Contact from './components/Contact'
 import Projects from './components/Projects'
 import Photography from './components/Photography'
 import Footer from './components/Footer'
+import { FADE_STOPS } from './components/fadeStops'
+
+// Dark behind the sections, clearing at the bottom so the page ends as light as it starts
+const PAGE_SHADE = `linear-gradient(to bottom, transparent 10rem, ${[
+  'rgba(11, 15, 23, 0.8) 10rem',
+  ...FADE_STOPS.map(({ at, eased }) => `rgba(11, 15, 23, ${0.8 * (1 - eased)}) calc(100% - var(--closing-fade) * ${1 - at})`),
+].join(', ')})`
 
 function App() {
   const [projectCategory, setProjectCategory] = useState("all")
@@ -17,7 +24,7 @@ function App() {
   const showAllProjects = () => flushSync(() => setProjectCategory("all"))
 
   return (
-    <div className="overflow-x-clip relative min-h-screen">
+    <div className="overflow-x-clip relative min-h-screen [--fade:14rem] [--closing-fade:24rem] md:[--closing-fade:46rem] [@media(min-width:768px)_and_(min-height:800px)]:[--fade:26rem]">
       {/* Global Background */}
       <img
         className="fixed top-0 left-0 w-full h-screen object-cover object-left -z-10"
@@ -30,7 +37,7 @@ function App() {
       {/* Order: who I am, what I do now, the work, how I build, background, then contact */}
       <main>
         <Homepage />
-        <div className="bg-[linear-gradient(to_bottom,transparent_10rem,#0b0f17cc_10rem)] pt-24 text-white">
+        <div className="pt-24 text-white" style={{ backgroundImage: PAGE_SHADE }}>
           <Experience />
           <Projects activeCategory={projectCategory} onCategoryChange={setProjectCategory} />
           <Technologies onOpenReference={showAllProjects} />

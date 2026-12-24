@@ -1,13 +1,9 @@
 import { FaLinkedinIn, FaGithub, FaArrowDown } from "react-icons/fa";
 
 import ResumeButton from "./ResumeButton";
+import { FADE_STOPS } from "./fadeStops";
 
-// Fade from the light opening to the dark page, ending 10rem below this screen.
-// Many stops along one curve: with only a few, each change of slope shows as a line.
-const FADE_STOPS = Array.from({ length: 33 }, (_, i) => {
-  const at = i / 32;
-  return { at, eased: at * at * (3 - 2 * at) };
-});
+// Fade from the light opening to the dark page, ending 10rem below this screen
 const LIGHT_FADE = `linear-gradient(to bottom, ${FADE_STOPS.map(
   ({ at, eased }) => `rgba(0, 0, 0, ${1 - eased}) calc(100% - var(--fade) * ${1 - at})`
 ).join(", ")})`;
@@ -19,7 +15,7 @@ const DARK_FADE = `linear-gradient(to bottom, ${FADE_STOPS.map(
 // All facts come from the resume; keep them in sync when it changes.
 const Homepage = () => {
   return (
-    <div id="homepage" className="relative w-full min-h-screen [--fade:14rem] [@media(min-width:768px)_and_(min-height:800px)]:[--fade:26rem]">
+    <div id="homepage" className="relative w-full min-h-screen">
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-0 -bottom-40 -z-10"
