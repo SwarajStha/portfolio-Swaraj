@@ -41,7 +41,7 @@ Tools grouped by type, each with its logo. Select one to see what I use it for a
 ![Technologies section](docs/screenshots/technologies.jpg)
 
 ### Education
-One card per school (TUM, Saint Mary's University, Rato Bangala School). **View Details** opens a window with the grade, coursework by subject, awards and scholarships.
+One card per school (TUM, Saint Mary's University, Rato Bangala School). **View details** opens a window with the grade, coursework by subject, awards and scholarships.
 
 ![Education section](docs/screenshots/education.jpg)
 
@@ -66,6 +66,7 @@ A footer closes the page with LinkedIn, GitHub, the CV and a back-to-top link.
 | UI framework | [React 18](https://react.dev/) |
 | Build tool / dev server | [Vite](https://vite.dev/) |
 | Styling | [Tailwind CSS 3](https://tailwindcss.com/) |
+| Fonts | [IBM Plex](https://www.ibm.com/plex/) Sans and Mono, served from the site itself via [Fontsource](https://fontsource.org/) |
 | Icons | [React Icons](https://react-icons.github.io/react-icons/) |
 | Detail windows | [react-modal](https://www.npmjs.com/package/react-modal) |
 
@@ -119,7 +120,7 @@ Images used by projects and cards go in [`public/images/`](public/images), video
 
 ## Credits
 
-Technology icons for Vue, Nuxt, tRPC, FastAPI, NumPy, Pandas, scikit-learn, PostgreSQL, GitHub Actions and Claude come from [Devicon](https://devicon.dev/) (MIT licence). Icons for Zod, Prisma, Claude Code and MCP come from [Simple Icons](https://simpleicons.org/) (CC0).
+Technology icons for Vue, Nuxt, tRPC, FastAPI, NumPy, Pandas, scikit-learn, PostgreSQL, GitHub Actions and Claude come from [Devicon](https://devicon.dev/) (MIT licence). Icons for Zod, Prisma, Claude Code and MCP come from [Simple Icons](https://simpleicons.org/) (CC0). IBM Plex is licensed under the SIL Open Font License 1.1.
 
 ---
 
