@@ -1,16 +1,36 @@
 import { FaLinkedinIn, FaGithub, FaArrowDown } from "react-icons/fa";
 
 import ResumeButton from "./ResumeButton";
+import { FADE_STOPS } from "./fadeStops";
+
+// Fade from the light opening to the dark page, ending 10rem below this screen
+const LIGHT_FADE = `linear-gradient(to bottom, ${FADE_STOPS.map(
+  ({ at, eased }) => `rgba(0, 0, 0, ${1 - eased}) calc(100% - var(--fade) * ${1 - at})`
+).join(", ")})`;
+const DARK_FADE = `linear-gradient(to bottom, ${FADE_STOPS.map(
+  ({ at, eased }) => `rgba(11, 15, 23, ${0.8 * eased}) ${at * 100}%`
+).join(", ")})`;
 
 // The first screen: who this is, what they do, and where to go next.
 // All facts come from the resume; keep them in sync when it changes.
 const Homepage = () => {
   return (
-    <div id="homepage" className="w-full min-h-screen"
-      style={{
-        backgroundImage:
-          "radial-gradient(circle at bottom right, rgb(76, 83, 96) 5%, rgba(201, 201, 201, 0.6), rgba(255, 255, 255, 0.6))",
-      }}>
+    <div id="homepage" className="relative w-full min-h-screen">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 -bottom-40 -z-10"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at bottom right, rgb(76, 83, 96) 5%, rgba(201, 201, 201, 0.6), rgba(255, 255, 255, 0.6))",
+          maskImage: LIGHT_FADE,
+          WebkitMaskImage: LIGHT_FADE,
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 -bottom-40 -z-10 h-[var(--fade)]"
+        style={{ backgroundImage: DARK_FADE }}
+      />
       <div className="max-w-screen-2xl m-auto min-h-screen w-full flex flex-col justify-center items-center px-5 pt-24 pb-16">
         {/* One group: name, what I do, actions */}
         <div className="w-fit max-w-full">

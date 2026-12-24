@@ -1,118 +1,75 @@
-import Modal from "react-modal";
-import { FaTimes } from "react-icons/fa";
+import DateLine from "./DateLine";
+import DetailsWindow from "./DetailsWindow";
 
-// MODIFICATION 1: Updated the style object to let the modal itself handle scrolling
-const customStyles = {
-  content: {
-    top: '50%',
-    left: '50%',
-    right: 'auto',
-    bottom: 'auto',
-    marginRight: '-50%',
-    transform: 'translate(-50%, -50%)',
-    background: '#1f2937',
-    border: '1px solid #4b5563',
-    borderRadius: '0.75rem',
-    padding: '2rem', // We now handle padding here
-    maxWidth: '90vw',
-    maxHeight: '90vh',
-    width: '640px',
-    overflowY: 'auto', // This is the key property for scrolling
-  },
-  overlay: {
-    backgroundColor: 'rgba(17, 24, 39, 0.9)',
-    zIndex: 50,
-  },
-};
-
-Modal.setAppElement('#root');
+const CourseList = ({ courses, className = "" }) => (
+  <ul className={className}>
+    {courses.map((course) => (
+      <li key={course} className="break-inside-avoid border-t border-gray-800 py-2 text-[0.9375rem] leading-snug">
+        {course}
+      </li>
+    ))}
+  </ul>
+);
 
 const EducationModal = ({ isOpen, onRequestClose, data }) => {
   if (!data) return null;
 
-  // Syntax Highlighting Helper
-  const highlightDetails = (text) => {
-    // Keywords to highlight - same as ExperienceModal
-    const keywords = [
-      "SQL", "VBA", "Java", "Data", "Database", "Program", "Algorithm", "Queries",
-      "Reports", "Debugged", "Analysis", "Visualization", "Python", "React", "JavaScript",
-      "HTML", "CSS", "WIX", "Research", "Analyzed", "Organized", "Evaluated",
-      "Engineering", "Mathematics", "Development", "System", "Cloud"
-    ];
-
-    // Split text by keywords (capturing group to keep delimiters)
-    const regex = new RegExp(`\\b(${keywords.join('|')})\\b`, 'gi');
-    const parts = text.split(regex);
-
-    return parts.map((part, i) => {
-      // Check if this part matches a keyword (case-insensitive)
-      if (keywords.some(k => k.toLowerCase() === part.toLowerCase())) {
-        return <span key={i} className="text-yellow-400 font-mono font-bold">{part}</span>;
-      }
-      return part;
-    });
-  };
-
   return (
-    <Modal
+    <DetailsWindow
       isOpen={isOpen}
       onRequestClose={onRequestClose}
-      style={customStyles}
-      contentLabel="Education Details"
+      label={`${data.degree}, ${data.university}`}
+      barText={`~/education/${data.path}`}
+      isWide
     >
-      {/* MODIFICATION 2: The internal structure is now greatly simplified */}
-      <div className="relative text-gray-300 font-sans">
-        <button
-          onClick={onRequestClose}
-          className="absolute -top-4 -right-4 text-gray-400 hover:text-white transition-colors z-10"
-          aria-label="Close modal"
-        >
-          <FaTimes size={24} />
-        </button>
+      <div className="md:grid md:grid-cols-[300px_minmax(0,1fr)]">
+        <div className="border-b border-gray-800 bg-[#14161f] px-4 py-6 md:border-b-0 md:border-r md:px-6">
+          <img src={data.logo} alt="" className="mb-5 h-24 w-full rounded-md bg-white object-contain p-3" />
+          <DateLine dates={data.dates} />
+          <h2 className="mt-1 text-xl font-bold leading-snug text-white">{data.degree}</h2>
+          <p className="mt-2 text-gray-200">{data.university}</p>
+          <p className="mt-1 text-sm text-gray-400">{data.program}</p>
+          {data.facts?.map(({ value, label }) => (
+            <p key={label} className="mt-4 border-t border-gray-800 pt-3 text-sm text-gray-400">
+              <span className="block text-2xl font-bold leading-tight text-white">{value}</span>
+              {label}
+            </p>
+          ))}
+        </div>
 
-        <h2 className="text-3xl font-bold text-white mb-6">
-          <span className="text-cyan-500 font-mono mr-2">&gt;</span>
-          {data.degree}
-        </h2>
+        <div className="space-y-8 px-4 py-6 md:px-7">
+          <section>
+            <h3 className="mb-3 text-lg font-semibold text-white">{data.coursesTitle}</h3>
+            {data.courseGroups ? (
+              <div className={`grid gap-x-8 gap-y-6 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 ${data.courseGroups.length > 2 ? "[&>:first-child]:row-span-2" : ""}`}>
+                {data.courseGroups.map((group) => (
+                  <div key={group.title}>
+                    <h4 className="mb-1.5 text-sm font-medium text-gray-400">{group.title}</h4>
+                    <CourseList courses={group.courses} />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <CourseList courses={data.courses} className="gap-x-8 sm:columns-2" />
+            )}
+          </section>
 
-        {data.detailedAchievements && data.detailedAchievements.length > 0 && (
-          <div className="mb-8">
-            <h3 className="text-xl font-semibold text-cyan-400 mb-4 font-mono">
-              <span className="text-gray-500 mr-2">#</span>
-              Awards & Scholarships
-            </h3>
-            <ul className="space-y-3 text-gray-400">
-              {data.detailedAchievements.map((item, index) => {
-                if (item === "") {
-                  return <li key={index} className="h-4"></li>;
-                }
-                return (
-                  <li key={index} className="flex items-start">
-                    <span className="text-cyan-500 font-mono mr-3 shrink-0">|--&gt;</span>
-                    <span className="leading-relaxed">
-                      {highlightDetails(item)}
-                    </span>
+          {data.awards && (
+            <section>
+              <h3 className="mb-3 text-lg font-semibold text-white">Awards & scholarships</h3>
+              <ul>
+                {data.awards.map((award) => (
+                  <li key={award.name} className="border-t border-gray-800 py-2 text-[0.9375rem] leading-snug text-amber-100">
+                    {award.name}
+                    <span className="mt-0.5 block text-sm text-amber-200/70">{award.years}</span>
                   </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
-
-        {data.courses && data.courses.length > 0 && (
-          <div>
-            <h3 className="text-xl font-semibold text-cyan-400 mb-3">{data.coursesTitle}</h3>
-            <div className="flex flex-wrap gap-3">
-              {data.courses.map((course) => (
-                <span key={course} className="bg-gray-700 text-gray-300 text-sm font-medium px-3 py-1.5 rounded-md">
-                  {course}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
       </div>
-    </Modal>
+    </DetailsWindow>
   );
 };
 

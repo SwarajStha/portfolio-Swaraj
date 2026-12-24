@@ -226,25 +226,25 @@ const ProjectEditorModal = ({ project, isOpen, onRequestClose }) => {
                                     <h2 className="text-xl font-bold text-yellow-400 mb-3">## Links</h2>
                                     <div className="flex flex-wrap gap-4">
                                         {project.liveLink && (
-                                            <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-blue-400 hover:underline">
+                                            <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-cyan-300 underline decoration-cyan-300/50 underline-offset-4 hover:text-white">
                                                 [<FaExternalLinkAlt size={12} /> Live Demo]
                                             </a>
                                         )}
                                         {project.extraLinks?.map((link) => (
-                                            <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-blue-400 hover:underline">
+                                            <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-cyan-300 underline decoration-cyan-300/50 underline-offset-4 hover:text-white">
                                                 [<FaExternalLinkAlt size={12} /> {link.label}]
                                             </a>
                                         ))}
                                         {Array.isArray(project.githubLink) ? (
                                             // Multiple GitHub links
                                             project.githubLink.map((link, idx) => (
-                                                <a key={idx} href={link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-blue-400 hover:underline">
+                                                <a key={idx} href={link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-cyan-300 underline decoration-cyan-300/50 underline-offset-4 hover:text-white">
                                                     [<FaGithub size={12} /> {idx === 0 ? 'My Repository' : 'Original Repository'}]
                                                 </a>
                                             ))
                                         ) : project.githubLink ? (
                                             // Single GitHub link
-                                            <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-blue-400 hover:underline">
+                                            <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-cyan-300 underline decoration-cyan-300/50 underline-offset-4 hover:text-white">
                                                 [<FaGithub size={12} /> {project.githubPrivate ? "Source Code (private)" : "Source Code"}]
                                             </a>
                                         ) : (
@@ -264,7 +264,7 @@ const ProjectEditorModal = ({ project, isOpen, onRequestClose }) => {
                                             const parts = text.split(/(\*\*.*?\*\*|\*[^*\s][^*]*?\*)/g);
                                             return parts.map((part, i) => {
                                                 if (part.startsWith('**') && part.endsWith('**')) {
-                                                    return <span key={i} className="text-cyan-400 font-bold">{part.slice(2, -2)}</span>;
+                                                    return <span key={i} className="text-white font-bold">{part.slice(2, -2)}</span>;
                                                 }
                                                 if (part.length > 2 && part.startsWith('*') && part.endsWith('*')) {
                                                     return <em key={i} className="text-gray-200">{part.slice(1, -1)}</em>;
@@ -316,7 +316,7 @@ const ProjectEditorModal = ({ project, isOpen, onRequestClose }) => {
                                 </div>
 
                                 {/* Terminating Cursor */}
-                                <div className="pt-8 animate-pulse text-cyan-500">
+                                <div className="pt-8 animate-pulse text-gray-400">
                                     |
                                 </div>
 

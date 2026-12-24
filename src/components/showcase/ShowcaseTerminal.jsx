@@ -10,7 +10,7 @@ const LOG_COLORS = {
 
 const STATUS_COLORS = {
   ACTIVE: "text-green-400",
-  COMPLETE: "text-cyan-400",
+  COMPLETE: "text-gray-200",
 };
 
 /**
@@ -28,7 +28,7 @@ const ShowcaseTerminal = ({ project, showcase, onExpand }) => {
   }, [showcase.logs]);
 
   return (
-    <div className="w-full overflow-hidden rounded-lg border border-gray-800 bg-[#0f111a]/90 font-mono text-sm shadow-2xl backdrop-blur-md">
+    <div className="w-full overflow-hidden rounded-lg border border-slate-700 bg-gray-900/40 font-mono text-sm shadow-2xl backdrop-blur-md">
       {/* Title bar */}
       <div className="flex items-center gap-3 border-b border-gray-800 bg-[#1a1b26] px-4 py-2">
         <div className="flex shrink-0 gap-2" aria-hidden="true">
@@ -56,7 +56,7 @@ const ShowcaseTerminal = ({ project, showcase, onExpand }) => {
           <span className="text-purple-400">Technologies:</span>
           <div className="mt-2 flex flex-wrap gap-2">
             {project.tech.map((t) => (
-              <span key={t} className="rounded border border-gray-700 bg-gray-800 px-2 py-1 text-xs text-cyan-400">
+              <span key={t} className="rounded border border-gray-700 bg-gray-800 px-2 py-1 text-xs text-gray-300">
                 {t}
               </span>
             ))}
@@ -70,16 +70,16 @@ const ShowcaseTerminal = ({ project, showcase, onExpand }) => {
               <span className="text-gray-400">{log.msg}</span>
             </div>
           ))}
-          <div className="animate-pulse text-cyan-500">_</div>
+          <div className="animate-pulse text-gray-400">_</div>
         </div>
 
         <div className="mt-2 flex justify-end">
           <button
             type="button"
             onClick={onExpand}
-            className="flex items-center gap-2 rounded border border-slate-600 bg-slate-700 px-4 py-2 text-cyan-400 shadow-lg shadow-black/20 transition-colors hover:bg-slate-600"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded border border-cyan-400 px-6 py-2 font-bold text-cyan-400 transition-colors duration-300 hover:bg-cyan-400 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 font-sans text-base"
           >
-            <FaExpand size={10} /> Expand
+            <FaExpand size={12} aria-hidden="true" /> Expand
           </button>
         </div>
       </div>

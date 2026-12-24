@@ -31,8 +31,14 @@ const Header = () => {
             setNav(false);
             menuButtonRef.current?.focus();
         };
+        const desktopMenu = window.matchMedia("(min-width: 850px)");
+        const handleWiden = () => setNav(false);
         window.addEventListener("keydown", handleEscape);
-        return () => window.removeEventListener("keydown", handleEscape);
+        desktopMenu.addEventListener("change", handleWiden);
+        return () => {
+            window.removeEventListener("keydown", handleEscape);
+            desktopMenu.removeEventListener("change", handleWiden);
+        };
     }, [nav]);
 
     const handleNav = () => {

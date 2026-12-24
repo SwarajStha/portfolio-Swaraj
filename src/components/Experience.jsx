@@ -4,27 +4,27 @@ import { useMemo, useState } from "react";
 import ExperienceModal from "./ExperienceModal";
 import { buildGraph } from "./gitgraph/buildGraph";
 import GitGraphTimeline from "./gitgraph/GitGraphTimeline";
+import Section from "./Section";
 
 // Each role is a commit on its `branch`. Feature branches fork off main
 // before their first role and merge back when their last role ends; the
 // graph (lanes, forks, merges) is derived in gitgraph/buildGraph.js.
+// `stack` names match toolGroups.js, which supplies the logos.
 
 const experienceData = [
   {
+    id: "role-sidestream",
     year: "May 2026 - Present",
     title: "Junior Fullstack Developer",
     duration: "Working Student",
     company: "SideStream GmbH",
     country: "Köln, Germany",
-    commitHash: "c0d3e5f",
     branch: "main",
-    terminalGroup: "SideStream",
-    terminalDate: "Present",
+    stack: ["TypeScript", "Vue 3", "Nuxt", "Nitro (Node.js)", "tRPC", "Zod", "Prisma", "PostgreSQL", "GitHub Actions", "Claude Code"],
     details: [
-      "Stack: TypeScript, Vue 3, Nuxt with its Nitro (Node.js) server, tRPC + Zod, Prisma, and PostgreSQL",
       "Deliver weekly client-scoped features, fixes, and refactors on a production ERP for one of SideStream’s longest-running clients: 3–5 issues a week during regular semesters, and complete new workflows working full-time over the break.",
       {
-        text: "Examples of features I built:",
+        text: "Examples of features I built",
         items: [
           "Built transport cost control for external carriers: server-side detection of prices above a configurable tolerance, automatic follow-up tasks for management, and a weekly scheduled email of loss-making deliveries.",
           "Extended the AI-driven invoice-extraction pipeline with automatic duplicate detection and recurring-payment flagging, so confirmed recurring invoices now skip two manual review steps.",
@@ -33,31 +33,28 @@ const experienceData = [
     ],
   },
   {
+    id: "role-cbsa",
     year: "January 2024 - December 2024",
     title: "Database Developer",
     duration: "4 month Co-op + transitioned to termed position post-graduation",
     company: "Canada Border Services Agency (CBSA)",
     country: "Halifax, NS, Canada",
-    commitHash: "7f3a92b",
     branch: "main",
-    terminalGroup: "CBSA",
-    terminalDate: "December24",
+    stack: ["VBA", "SQL"],
     details: [
-      "Languages used: VBA and SQL",
       "Built a database that cut the number of separate files staff worked with from 14 to 2, making data entry simpler and the data more reliable.",
       "Acted as the primary technical liaison across teams; created input screens, user manuals, queries, reports, and data visualizations so non-technical staff could use and trust the system.",
     ],
   },
   {
+    id: "role-teaching-assistant",
     year: "September 2022 - April 2024",
     title: "Teaching Assistant - Programming & Problem Solving",
     duration: "3 Academic Semesters",
     company: "Saint Mary's University",
     country: "Halifax, NS, Canada",
-    commitHash: "a1b2c3d",
     branch: "feature/smu-academic",
-    terminalGroup: "SMU",
-    terminalDate: "April24",
+    stack: ["Java"],
     details: [
       "Advanced Computer Programming and Problem-Solving (January 2024 – April 2024); Introduction to Computers and Programming (September 2023 – December 2023, September 2022 – December 2022)",
       "Helped students debug their Java code and evaluated their submissions, building the habit of quickly reading and fixing unfamiliar code.",
@@ -65,17 +62,17 @@ const experienceData = [
     ],
   },
   {
+    id: "role-smuworks",
     year: "May 2022 - December 2023",
     title: "SMUworks Program Administrator",
     duration: "Co-op + continued on part-time basis",
     company: "Saint Mary's University",
     country: "Halifax, NS, Canada",
-    commitHash: "9e8d7c6",
     branch: "main",
-    terminalGroup: "SMU",
-    terminalDate: "December23",
+    stack: ["VBA"],
     details: [
       "Oversaw the program's 40+ funded positions each term, including mid-term assessments of grant recipients and student employees.",
+      "Wrote custom Excel macros in VBA, mainly for calculations and for selecting records by complex criteria.",
       "Analyzed program data for trends and represented students on the SMUworks Steering Committee.",
     ],
   },
@@ -85,10 +82,7 @@ const experienceData = [
     duration: "2 Academic Years",
     company: "Saint Mary's University",
     country: "Halifax, NS, Canada",
-    commitHash: "4f5e6d7",
     branch: "feature/smu-residence",
-    terminalGroup: "SMU",
-    terminalDate: "April24",
     details: [
       "Kept 22–35 floor residents (mostly first-years) informed, organized community events, and mentored new student leaders.",
     ],
@@ -99,10 +93,7 @@ const experienceData = [
     duration: "1 Academic Semester",
     company: "Saint Mary's University",
     country: "Halifax, NS, Canada",
-    commitHash: "1a2b3c4",
     branch: "feature/smu-academic",
-    terminalGroup: "SMU",
-    terminalDate: "April23",
     details: [
       "Graded quizzes and assignments for 59 students and gave each of them feedback.",
       "Adjusted explanations to how each student approached a problem.",
@@ -114,10 +105,7 @@ const experienceData = [
     duration: "1 Academic Year",
     company: "Saint Mary's University",
     country: "Halifax, NS, Canada",
-    commitHash: "5d4c3b2",
     branch: "feature/smu-research",
-    terminalGroup: "SMU",
-    terminalDate: "April22",
     details: [
       "Social Sciences and Humanities Research Council COVID Partnership Engagement Grant NSIE Project",
       "Worked on a WIX site presenting the professor’s work, current projects and project teams.",
@@ -130,10 +118,7 @@ const experienceData = [
     duration: "Summer Break term",
     company: "Saint Mary's University",
     country: "Halifax, NS, Canada",
-    commitHash: "8a7b6c5",
     branch: "feature/smu-research",
-    terminalGroup: "SMU",
-    terminalDate: "August21",
     details: [
       "Nova Scotia International Student (NSIS) Project",
       "Sorted relevant research articles by theme and summarized the findings for each.",
@@ -147,10 +132,7 @@ const experienceData = [
     duration: "3 Months",
     company: "MyRepública (New York Times Partner)",
     country: "Kathmandu, Nepal",
-    commitHash: "f0e1d2c",
     branch: "main",
-    terminalGroup: "myrep-blica",
-    terminalDate: "June17",
     details: [
       "Wrote and published three articles about photography in the newspaper's segment ‘My City.’",
       "Shot and provided photographs that supplemented other features and news stories in addition to publishing 5 photo stories in the ‘My City’ segment.",
@@ -185,31 +167,13 @@ const Experience = () => {
 
   return (
     <>
-      {/* Semi-transparent white layer wrapper (consistent with other sections) */}
-      <div id="experience" className="bg-white/40 pt-5 pb-0">
-        {/* Full-width Gradient Container */}
-        <div
-          className="w-full py-12 text-white"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at bottom right, #f9731699, #7c2d1299, #112240CC)",
-          }}
-        >
-          {/* Centered Content Container */}
-          <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-20">
-              <h2 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
-                EXPERIENCE
-              </h2>
-              <p className="text-gray-400 font-mono mt-4 text-sm">
-                * git log --graph --all
-              </p>
-            </div>
-
-            <GitGraphTimeline graph={graph} onSelect={handleOpenModal} />
-          </div>
-        </div>
-      </div>
+      <Section
+        id="experience"
+        title="Experience"
+        intro="Where I've worked, newest first. Branches are roles I held alongside others."
+      >
+        <GitGraphTimeline graph={graph} onSelect={handleOpenModal} />
+      </Section>
 
       <ExperienceModal
         isOpen={modalIsOpen}
