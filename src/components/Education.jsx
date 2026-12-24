@@ -3,6 +3,7 @@
 import { useState } from "react";
 import EducationCard from "./EducationCard";
 import EducationModal from "./EducationModal";
+import Section from "./Section";
 
 // MODIFICATION 1: Converted your single object into an array of objects.
 // I've used your exact university data and added the new high school data.
@@ -110,37 +111,23 @@ const Education = () => {
 
   return (
     <>
-      <div id="education" className="bg-white/40 pt-5 pb-0">
-        {/* I've updated this line to use the more subtle gradient we decided on */}
-        <div
-          className="w-full py-12 text-white"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at bottom right, rgb(113, 72, 61), #11224080 75%, rgba(201, 201, 201, 0.6))",
-          }}
-        >
-          <div className="max-w-[1240px] mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
-                EDUCATION
-              </h2>
-            </div>
-
-            {/* MODIFICATION 3: Looping over the data array to render multiple cards */}
-            <div className="px-4 grid grid-cols-1 lg:grid-cols-3 gap-0">
-              {educationData.map((eduItem, index) => (
-                <EducationCard
-                  key={eduItem.id}
-                  data={eduItem}
-                  onOpenModal={() => handleOpenModal(eduItem)}
-                  isFirst={index === 0}
-                  isLast={index === educationData.length - 1}
-                />
-              ))}
-            </div>
-          </div>
+      <Section
+        id="education"
+        title="Education"
+        intro="Degrees, awards and coursework, most recent first."
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-0">
+          {educationData.map((eduItem, index) => (
+            <EducationCard
+              key={eduItem.id}
+              data={eduItem}
+              onOpenModal={() => handleOpenModal(eduItem)}
+              isFirst={index === 0}
+              isLast={index === educationData.length - 1}
+            />
+          ))}
         </div>
-      </div>
+      </Section>
 
       <EducationModal
         isOpen={modalIsOpen}

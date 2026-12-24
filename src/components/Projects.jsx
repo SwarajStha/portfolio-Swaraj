@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import ProjectItem from "./ProjectItem";
 import ProjectEditorModal from "./ProjectEditorModal";
 import FeaturedShowcase from "./showcase/FeaturedShowcase";
+import Section from "./Section";
 
 // Organize all project data in one place.
 //
@@ -603,12 +604,12 @@ Built when online learning became the norm, this "Online Class Face-Tracker" act
       "/images/portfolio-Swaraj(2).webp",
       "/images/portfolio-Swaraj(3).webp",
     ],
-    description: `My portfolio, designed to feel like a developer's desktop: a terminal for skills, a git graph for work experience and a code editor for the About page.
+    description: `My portfolio, designed to feel like a developer's desktop: a toolkit window for skills, a git graph for work experience and a code editor for the About page.
 
 ## Key Features
 - **Featured Projects:** Three projects shown on the device they were built for: a phone, a laptop and a VR headset.
 - **Experience Graph:** Roles drawn as commits on a git graph, with branches that fork and merge as jobs start and end.
-- **Technologies Terminal:** A window you can expand and, on desktop, drag. Each entry opens to show proficiency and a short description.
+- **Toolkit:** Tools grouped by type. Selecting one shows which jobs and projects I used it in.
 - **About Editor:** A code editor window with a bio, a contact form and a second tab to find.
 - **Phone Layout:** Every section adapts to small screens and touch.
 
@@ -625,10 +626,9 @@ Built when online learning became the norm, this "Online Class Face-Tracker" act
 
 const publishedProjects = projectData.filter((p) => !p.draft);
 
-const Projects = () => {
+const Projects = ({ activeCategory, onCategoryChange }) => {
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [activeCategory, setActiveCategory] = useState("all");
   const showcaseRef = useRef(null);
 
   // Projects with a `showcase` block, in switcher order
@@ -666,85 +666,71 @@ const Projects = () => {
 
   return (
     <>
-      <div id="projects" className="bg-white/40 pt-5 pb-0">
-        <div
-          className="w-full py-12 text-white bg-gradient-to-l from-[#f9731699] from-20% via-[#7c2d1280] via-75% to-[#6b463c]"
-        >
-          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-8">
-              <h2 className="text-white text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
-                PROJECTS
-              </h2>
-              <div className="mt-4 font-mono text-cyan-400 text-sm">
-                swaraj@portfolio:~/projects$ ls -l
-              </div>
-            </div>
-
-            {/* Featured projects, each on its own device */}
-            <div ref={showcaseRef} className="mb-24">
-              <FeaturedShowcase
-                projects={featuredProjects}
-                activeId={featuredId}
-                onSelect={setFeaturedId}
-                onOpen={handleOpenModal}
-              />
-            </div>
-
-            {/* CLI Navigation & Grid */}
-            <div className="max-w-[1240px] mx-auto">
-              {/* Custom CLI Navigation Tabs */}
-              <div className="flex flex-wrap items-center gap-4 mb-8 font-mono text-sm md:text-base border-b border-gray-700 pb-4">
-                <span className="text-green-400 font-bold">swaraj@portfolio:~/projects$</span>
-                <span className="text-gray-300">ls</span>
-
-                {categories.map(cat => (
-                  <button
-                    key={cat}
-                    type="button"
-                    aria-pressed={activeCategory === cat}
-                    onClick={() => setActiveCategory(cat)}
-                    className={`relative px-3 py-1 rounded transition-all duration-200 after:absolute after:inset-x-0 after:-inset-y-2 ${activeCategory === cat
-                      ? "bg-blue-500/20 text-cyan-400 border border-cyan-500/50 shadow-[0_0_10px_rgba(34,211,238,0.3)]"
-                      : "text-gray-300 hover:text-white hover:bg-white/5"
-                      }`}
-                  >
-                    --{cat}
-                  </button>
-                ))}
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 p-4">
-                {otherProjects.map((project) => (
-                  <ProjectItem
-                    key={project.id}
-                    title={project.title}
-                    img={project.img}
-                    tech={project.tech} // Pass tech for metadata
-                    category={project.category}
-                    period={project.period}
-                    status={project.status}
-                    onSelect={() => handleOpenModal(project)}
-                    onShowFeatured={project.showcase ? () => showInShowcase(project.id) : undefined}
-                  />
-                ))}
-
-                {otherProjects.length === 0 && (
-                  <div className="col-span-full text-center py-20 text-gray-400 font-mono">
-                    Directory is empty. No projects found for this category.
-                  </div>
-                )}
-              </div>
-            </div>
-
-          </div>
+      <Section
+        id="projects"
+        title="Projects"
+        intro="Three featured projects on the devices they were built for, followed by a selection of my other work."
+      >
+        {/* Featured projects, each on its own device */}
+        <div ref={showcaseRef} className="mb-24">
+          <FeaturedShowcase
+            projects={featuredProjects}
+            activeId={featuredId}
+            onSelect={setFeaturedId}
+            onOpen={handleOpenModal}
+          />
         </div>
 
-        <ProjectEditorModal
-          project={selectedProject}
-          isOpen={modalIsOpen}
-          onRequestClose={handleCloseModal}
-        />
-      </div>
+        {/* Custom CLI Navigation Tabs */}
+        <div className="flex flex-wrap items-center gap-4 mb-8 font-mono text-sm md:text-base border-b border-gray-700 pb-4">
+          <span className="text-green-400 font-bold">swaraj@portfolio:~/projects$</span>
+          <span className="text-gray-300">ls</span>
+
+          {categories.map(cat => (
+            <button
+              key={cat}
+              type="button"
+              aria-pressed={activeCategory === cat}
+              onClick={() => onCategoryChange(cat)}
+              className={`relative px-3 py-1 rounded transition-all duration-200 after:absolute after:inset-x-0 after:-inset-y-2 ${activeCategory === cat
+                ? "bg-blue-500/20 text-cyan-400 border border-cyan-500/50 shadow-[0_0_10px_rgba(34,211,238,0.3)]"
+                : "text-gray-300 hover:text-white hover:bg-white/5"
+                }`}
+            >
+              --{cat}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {otherProjects.map((project) => (
+            <ProjectItem
+              key={project.id}
+              id={project.id}
+              title={project.title}
+              img={project.img}
+              tech={project.tech} // Pass tech for metadata
+              category={project.category}
+              period={project.period}
+              status={project.status}
+              onSelect={() => handleOpenModal(project)}
+              onShowFeatured={project.showcase ? () => showInShowcase(project.id) : undefined}
+            />
+          ))}
+
+          {otherProjects.length === 0 && (
+            <div className="col-span-full text-center py-20 text-gray-400 font-mono">
+              Directory is empty. No projects found for this category.
+            </div>
+          )}
+        </div>
+      </Section>
+
+      <ProjectEditorModal
+        project={selectedProject}
+        isOpen={modalIsOpen}
+        onRequestClose={handleCloseModal}
+      />
     </>
   );
 };

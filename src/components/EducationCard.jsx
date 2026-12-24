@@ -35,7 +35,7 @@ const EducationCard = ({ data, onOpenModal, isFirst, isLast }) => {
           decoding="async"
           src={data.logo}
           alt={`${data.university} Logo`}
-          className="h-16 w-auto mb-6 object-contain filter drop-shadow-md"
+          className="h-24 w-60 max-w-full mb-6 rounded-md bg-white p-3 object-contain"
         />
         <h3 className="text-2xl font-bold text-white leading-tight min-h-[64px] flex items-end">{data.degree}</h3>
         <p className="text-base text-gray-200 mt-3 font-medium">{data.university}</p>

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import ExperienceModal from "./ExperienceModal";
 import { buildGraph } from "./gitgraph/buildGraph";
 import GitGraphTimeline from "./gitgraph/GitGraphTimeline";
+import Section from "./Section";
 
 // Each role is a commit on its `branch`. Feature branches fork off main
 // before their first role and merge back when their last role ends; the
@@ -11,6 +12,7 @@ import GitGraphTimeline from "./gitgraph/GitGraphTimeline";
 
 const experienceData = [
   {
+    id: "role-sidestream",
     year: "May 2026 - Present",
     title: "Junior Fullstack Developer",
     duration: "Working Student",
@@ -33,6 +35,7 @@ const experienceData = [
     ],
   },
   {
+    id: "role-cbsa",
     year: "January 2024 - December 2024",
     title: "Database Developer",
     duration: "4 month Co-op + transitioned to termed position post-graduation",
@@ -49,6 +52,7 @@ const experienceData = [
     ],
   },
   {
+    id: "role-teaching-assistant",
     year: "September 2022 - April 2024",
     title: "Teaching Assistant - Programming & Problem Solving",
     duration: "3 Academic Semesters",
@@ -65,6 +69,7 @@ const experienceData = [
     ],
   },
   {
+    id: "role-smuworks",
     year: "May 2022 - December 2023",
     title: "SMUworks Program Administrator",
     duration: "Co-op + continued on part-time basis",
@@ -185,31 +190,13 @@ const Experience = () => {
 
   return (
     <>
-      {/* Semi-transparent white layer wrapper (consistent with other sections) */}
-      <div id="experience" className="bg-white/40 pt-5 pb-0">
-        {/* Full-width Gradient Container */}
-        <div
-          className="w-full py-12 text-white"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at bottom right, #f9731699, #7c2d1299, #112240CC)",
-          }}
-        >
-          {/* Centered Content Container */}
-          <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-20">
-              <h2 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
-                EXPERIENCE
-              </h2>
-              <p className="text-gray-400 font-mono mt-4 text-sm">
-                * git log --graph --all
-              </p>
-            </div>
-
-            <GitGraphTimeline graph={graph} onSelect={handleOpenModal} />
-          </div>
-        </div>
-      </div>
+      <Section
+        id="experience"
+        title="Experience"
+        intro="Where I've worked, newest first. Branches are roles I held alongside others."
+      >
+        <GitGraphTimeline graph={graph} onSelect={handleOpenModal} />
+      </Section>
 
       <ExperienceModal
         isOpen={modalIsOpen}
