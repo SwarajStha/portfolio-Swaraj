@@ -1,469 +1,121 @@
-import { useState } from "react";
-import TerminalProficiency from "./TerminalProficiency";
+import { FaRegCommentDots, FaRobot } from "react-icons/fa";
+import Section from "./Section";
+import Toolkit from "./Toolkit";
+import tsIcon from "../assets/TypeScript.webp";
+import jsIcon from "../assets/JavascriptV2.webp";
+import pythonIcon from "../assets/Python.webp";
+import sqlIcon from "../assets/database.webp";
+import vbaIcon from "../assets/VBA.webp";
+import kotlinIcon from "../assets/Kotlin.webp";
+import javaIcon from "../assets/java.webp";
 import vueIcon from "../assets/tech/Vue.svg";
 import nuxtIcon from "../assets/tech/Nuxt.svg";
+import reactIcon from "../assets/reactL.webp";
 import trpcIcon from "../assets/tech/tRPC.svg";
 import zodIcon from "../assets/tech/Zod.svg";
-import prismaIcon from "../assets/tech/Prisma.svg";
 import fastapiIcon from "../assets/tech/FastAPI.svg";
-import numpyIcon from "../assets/tech/NumPy.svg";
+import tailwindIcon from "../assets/TailwindV2.webp";
+import htmlIcon from "../assets/html.webp";
+import cssIcon from "../assets/css-3.webp";
+import postgresIcon from "../assets/tech/PostgreSQL.svg";
+import prismaIcon from "../assets/tech/Prisma.svg";
 import pandasIcon from "../assets/tech/Pandas.svg";
+import numpyIcon from "../assets/tech/NumPy.svg";
 import sklearnIcon from "../assets/tech/scikit-learn.svg";
 import claudeIcon from "../assets/tech/Claude.svg";
 import claudeCodeIcon from "../assets/tech/ClaudeCode.svg";
 import mcpIcon from "../assets/tech/MCP.svg";
-import postgresIcon from "../assets/tech/PostgreSQL.svg";
+import githubIcon from "../assets/github.webp";
 import githubActionsIcon from "../assets/tech/GitHubActions.svg";
+import dockerIcon from "../assets/Docker.webp";
+import digitalOceanIcon from "../assets/DigitalOcean.webp";
+import azureIcon from "../assets/Azure.webp";
+import officeIcon from "../assets/office.webp";
+import googleIcon from "../assets/google.webp";
+import adobeIcon from "../assets/Adobe.webp";
 
+const SIDESTREAM = { label: "SideStream (production ERP)", href: "#role-sidestream" };
+const CBSA = { label: "Canada Border Services Agency", href: "#role-cbsa" };
+const GTMAGENT = { label: "GTMAgent", href: "#proj_gtmagent" };
+const INVESTING = { label: "Investing with AI", href: "#proj_invest_ai" };
+const TIPPING_POINT = { label: "The Tipping Point (VR)", href: "#proj_virtually_done" };
+const FINANCE_SEMINAR = { label: "Digital finance seminar at TUM (current)" };
+const PORTFOLIO = { label: "This portfolio", href: "#proj3" };
+const OTHER_PROJECTS = { label: "Most of my other projects" };
 
-const techSections = [
+// `isDark` marks black logos, which are drawn light to stay visible.
+// `usedIn` entries with an `href` link to the card with that id in Experience or Projects.
+const toolGroups = [
   {
-    title: "Technologies I am proficient with",
-    technologies: [
-      {
-        name: "Python",
-        icon: "/images/Python.webp",
-        description: "Versatile for backend and data science.",
-        proficiency: 90,
-        date: "Jan 10 2020",
-      },
-      {
-        name: "TypeScript",
-        icon: "/images/TypeScript.webp",
-        description: "Typed JavaScript; my daily language for full-stack work.",
-        proficiency: 85,
-        date: "May 15 2022",
-      },
-      {
-        name: "React",
-        icon: "/images/reactL.webp",
-        description: "Front-end apps, including this site.",
-        proficiency: 90,
-        date: "Mar 15 2021",
-      },
-      {
-        name: "JavaScript",
-        icon: "/images/JavascriptV2.webp",
-        description: "The language of the web.",
-        proficiency: 80,
-        date: "Sep 14 2016",
-      },
-      {
-        name: "SQL",
-        icon: "/images/database.webp",
-        description: "Managing and querying relational databases.",
-        proficiency: 85,
-        date: "Mar 05 2018",
-      },
-      {
-        name: "VBA",
-        icon: "/images/VBA.webp",
-        description: "Embedded within MS Office applications.",
-        proficiency: 75,
-        date: "Feb 10 2020",
-      },
-      {
-        name: "HTML",
-        icon: "/images/html.webp",
-        description: "The skeleton of all web pages.",
-        proficiency: 80,
-        date: "Jun 10 2015",
-      },
-      {
-        name: "CSS",
-        icon: "/images/css-3.webp",
-        description: "Styling and designing web content.",
-        proficiency: 90,
-        date: "Jul 22 2015",
-      },
+    title: "Languages",
+    tools: [
+      { name: "TypeScript", img: tsIcon, description: "Typed JavaScript, my daily language for full-stack work", usedIn: [SIDESTREAM, GTMAGENT] },
+      { name: "JavaScript", img: jsIcon, description: "The language of the web", usedIn: [PORTFOLIO] },
+      { name: "Python", img: pythonIcon, description: "Back ends, data work and machine learning", usedIn: [GTMAGENT, FINANCE_SEMINAR, INVESTING, { label: "PROMPTIST Reproduction", href: "#proj5" }, { label: "K-Planar Graph Minimizer", href: "#proj_kplanar" }] },
+      { name: "SQL", img: sqlIcon, isDark: true, description: "Querying and managing relational databases", usedIn: [CBSA] },
+      { name: "VBA", img: vbaIcon, description: "Automation inside MS Office", usedIn: [CBSA, { label: "SMUworks (automating Excel sheets)", href: "#role-smuworks" }] },
+      { name: "Kotlin", img: kotlinIcon, description: "Native Android apps", usedIn: [{ label: "CourseNotes", href: "#proj1" }] },
+      { name: "Java", img: javaIcon, description: "Object-oriented programming", usedIn: [{ label: "Main language of my bachelor's courses" }, { label: "Teaching assistant at Saint Mary's University", href: "#role-teaching-assistant" }] },
     ],
   },
   {
-    title: "I have experience with",
-    technologies: [
-      {
-        name: "Kotlin",
-        icon: "/images/Kotlin.webp",
-        description: "Modern language for Android development.",
-        proficiency: 75,
-        date: "Jun 20 2021",
-      },
-      {
-        name: "Java",
-        icon: "/images/java.png",
-        description: "Object-oriented programming; helped students debug it as a TA.",
-        proficiency: 75,
-        date: "Sep 01 2020",
-      },
-      {
-        name: "VB.NET",
-        icon: "/images/VB.webp",
-        description: "Object-oriented language on the .NET Framework.",
-        proficiency: 65,
-        date: "Nov 12 2017",
-      },
+    title: "Web",
+    tools: [
+      { name: "Vue 3", img: vueIcon, description: "Reactive front ends", usedIn: [SIDESTREAM, GTMAGENT] },
+      { name: "Nuxt", img: nuxtIcon, description: "Full-stack Vue framework with the Nitro server", usedIn: [SIDESTREAM] },
+      { name: "React", img: reactIcon, description: "Component-based front ends", usedIn: [PORTFOLIO] },
+      { name: "tRPC", img: trpcIcon, description: "End-to-end type-safe APIs", usedIn: [SIDESTREAM] },
+      { name: "Zod", img: zodIcon, description: "Schema validation for TypeScript", usedIn: [SIDESTREAM] },
+      { name: "FastAPI", img: fastapiIcon, description: "Python web APIs", usedIn: [GTMAGENT] },
+      { name: "Tailwind CSS", img: tailwindIcon, description: "Utility-first styling", usedIn: [PORTFOLIO] },
+      { name: "HTML", img: htmlIcon, description: "Page structure", usedIn: [PORTFOLIO] },
+      { name: "CSS", img: cssIcon, description: "Styling and layout", usedIn: [PORTFOLIO] },
     ],
   },
   {
-    title: "Frameworks I have worked with",
-    technologies: [
-      {
-        name: "Vue 3",
-        icon: vueIcon,
-        description: "Progressive framework for reactive front-ends.",
-        proficiency: 85,
-        date: "May 04 2026",
-      },
-      {
-        name: "Nuxt",
-        icon: nuxtIcon,
-        description: "Full-stack Vue framework with the Nitro server.",
-        proficiency: 75,
-        date: "May 04 2026",
-      },
-      {
-        name: "tRPC",
-        icon: trpcIcon,
-        description: "End-to-end type-safe APIs for TypeScript.",
-        proficiency: 75,
-        date: "May 04 2026",
-      },
-      {
-        name: "Zod",
-        icon: zodIcon,
-        description: "TypeScript-first schema validation.",
-        proficiency: 75,
-        date: "May 04 2026",
-      },
-      {
-        name: "Prisma",
-        icon: prismaIcon,
-        description: "Type-safe ORM for Node.js and TypeScript.",
-        proficiency: 75,
-        date: "May 04 2026",
-      },
-      {
-        name: "FastAPI",
-        icon: fastapiIcon,
-        description: "High-performance Python web APIs.",
-        proficiency: 70,
-        date: "May 11 2026",
-      },
-      {
-        name: "Tailwind CSS",
-        icon: "/images/TailwindV2.webp",
-        description: "A utility-first CSS framework.",
-        proficiency: 95,
-        date: "Apr 05 2022",
-      },
+    title: "Data",
+    tools: [
+      { name: "PostgreSQL", img: postgresIcon, description: "Relational database for production apps", usedIn: [SIDESTREAM, GTMAGENT] },
+      { name: "Prisma", img: prismaIcon, description: "Type-safe database access for TypeScript", usedIn: [SIDESTREAM] },
+      { name: "Pandas", img: pandasIcon, description: "Data wrangling and analysis", usedIn: [INVESTING] },
+      { name: "NumPy", img: numpyIcon, description: "Numerical computing", usedIn: [INVESTING] },
+      { name: "scikit-learn", img: sklearnIcon, description: "Classical machine learning", usedIn: [GTMAGENT] },
     ],
   },
   {
-    title: "Data & ML libraries I use",
-    technologies: [
-      {
-        name: "NumPy",
-        icon: numpyIcon,
-        description: "Numerical computing with arrays in Python.",
-        proficiency: 80,
-        date: "May 10 2023",
-      },
-      {
-        name: "Pandas",
-        icon: pandasIcon,
-        description: "Data wrangling and analysis in Python.",
-        proficiency: 85,
-        date: "Oct 20 2025",
-      },
-      {
-        name: "scikit-learn",
-        icon: sklearnIcon,
-        description: "Classical machine learning in Python.",
-        proficiency: 70,
-        date: "May 18 2026",
-      },
+    title: "AI",
+    tools: [
+      { name: "Claude API", img: claudeIcon, description: "LLM features built with the Anthropic SDK", usedIn: [GTMAGENT, FINANCE_SEMINAR] },
+      { name: "Claude Code", img: claudeCodeIcon, description: "Agentic coding, part of my daily work", usedIn: [SIDESTREAM, TIPPING_POINT, OTHER_PROJECTS] },
+      { name: "LLM agents", Icon: FaRobot, description: "Building agents that call tools, and working with them day to day", usedIn: [GTMAGENT, { label: "Current master's seminar project" }, { label: "Everyday project work with Claude Cowork" }] },
+      { name: "Prompt engineering", Icon: FaRegCommentDots, description: "Designing and testing prompts", usedIn: [SIDESTREAM, GTMAGENT, INVESTING, OTHER_PROJECTS] },
+      { name: "MCP", img: mcpIcon, description: "Connecting AI assistants to other tools, such as Unity", usedIn: [TIPPING_POINT] },
+      { name: "pgvector", img: postgresIcon, description: "Vector similarity search inside PostgreSQL", usedIn: [GTMAGENT] },
     ],
   },
   {
-    title: "AI / LLM",
-    technologies: [
-      {
-        name: "Claude API",
-        icon: claudeIcon,
-        description: "Building LLM features with the Anthropic SDK.",
-        proficiency: 85,
-        date: "May 11 2026",
-      },
-      {
-        name: "LLM Agents & Tool Use",
-        icon: null,
-        description: "Streaming, resumable agents that call tools.",
-        proficiency: 80,
-        date: "May 18 2026",
-      },
-      {
-        name: "MCP",
-        icon: mcpIcon,
-        description: "Model Context Protocol servers and clients.",
-        proficiency: 70,
-        date: "Jun 01 2026",
-      },
-      {
-        name: "Prompt Engineering",
-        icon: null,
-        description: "Persona- and regime-based prompt design.",
-        proficiency: 85,
-        date: "Oct 20 2025",
-      },
-      {
-        name: "pgvector Embeddings",
-        icon: postgresIcon,
-        description: "Vector similarity search inside PostgreSQL.",
-        proficiency: 70,
-        date: "May 18 2026",
-      },
-      {
-        name: "Claude Code",
-        icon: claudeCodeIcon,
-        description: "Agentic coding in the terminal and IDE.",
-        proficiency: 85,
-        date: "May 04 2026",
-      },
-    ],
-  },
-  {
-    title: "Productivity tools I use",
-    technologies: [
-      {
-        name: "MS Office",
-        icon: "/images/office.webp",
-        description: "Suite of productivity applications.",
-        proficiency: 95,
-        date: "Jan 15 2012",
-      },
-      {
-        name: "Google Suite",
-        icon: "/images/google.webp",
-        description: "Cloud-based collaboration tools.",
-        proficiency: 95,
-        date: "May 05 2014",
-      },
-      {
-        name: "Adobe Suite",
-        icon: "/images/Adobe.webp",
-        description: "Creative design software suite.",
-        proficiency: 85,
-        date: "Aug 10 2013",
-      },
-      {
-        name: "GitHub",
-        icon: "/images/github.webp",
-        description: "Version control and collaboration.",
-        proficiency: 90,
-        date: "Jan 20 2020",
-      },
-      {
-        name: "GitHub Actions",
-        icon: githubActionsIcon,
-        description: "CI/CD workflows for testing and deployment.",
-        proficiency: 70,
-        date: "May 11 2026",
-      },
-      {
-        name: "PostgreSQL",
-        icon: postgresIcon,
-        description: "Relational database for production apps.",
-        proficiency: 80,
-        date: "May 04 2026",
-      },
-      {
-        name: "Docker",
-        icon: "/images/Docker.webp",
-        description: "Containerization platform.",
-        proficiency: 75,
-        date: "Sep 05 2022",
-      },
-      {
-        name: "Digital Ocean",
-        icon: "/images/DigitalOcean.webp",
-        description: "Cloud infrastructure provider.",
-        proficiency: 80,
-        date: "Oct 12 2022",
-      },
-      {
-        name: "Kubernetes",
-        icon: "/images/Kubernetes.webp",
-        description: "Container orchestration platform.",
-        proficiency: 65,
-        date: "Nov 20 2023",
-      },
-    ],
-  },
-  {
-    title: "OS I have worked with",
-    technologies: [
-      {
-        name: "Windows",
-        icon: "/images/windows.webp",
-        description: "The world's most popular desktop OS.",
-        proficiency: 95,
-        date: "Feb 20 2012",
-      },
-      {
-        name: "Linux",
-        icon: "/images/linux.webp",
-        description: "The open-source operating system.",
-        proficiency: 65,
-        date: "Mar 10 2020",
-      },
-    ],
-  },
-  {
-    title: "Cloud Platform (Fundamentals)",
-    technologies: [
-      {
-        name: "Azure",
-        icon: "/images/Azure.webp",
-        description: "Microsoft's cloud computing platform.",
-        proficiency: 55,
-        date: "Jul 15 2023",
-      },
+    title: "Tools",
+    tools: [
+      { name: "GitHub", img: githubIcon, isDark: true, description: "Version control and code review", usedIn: [SIDESTREAM, { label: "All my projects" }] },
+      { name: "GitHub Actions", img: githubActionsIcon, description: "Automated checks, builds and deployment", usedIn: [SIDESTREAM, GTMAGENT, TIPPING_POINT] },
+      { name: "Docker", img: dockerIcon, description: "Containers for development and deployment", usedIn: [GTMAGENT] },
+      { name: "DigitalOcean", img: digitalOceanIcon, description: "Hosting with automatic deployment", usedIn: [PORTFOLIO] },
+      { name: "Azure", img: azureIcon, description: "Cloud platform, fundamentals level", usedIn: [] },
+      { name: "MS Office", img: officeIcon, description: "Documents, spreadsheets and presentations", usedIn: [] },
+      { name: "Google Suite", img: googleIcon, description: "Shared documents and collaboration", usedIn: [] },
+      { name: "Adobe Suite", img: adobeIcon, description: "Photo editing and design", usedIn: [] },
     ],
   },
 ];
 
-// Category key shown in the terminal for each section (order = render order)
-const sectionCategories = [
-  ["Technologies I am proficient with", "proficient"],
-  ["I have experience with", "experience"],
-  ["Frameworks I have worked with", "framework"],
-  ["Data & ML libraries I use", "data"],
-  ["AI / LLM", "ai"],
-  ["Productivity tools I use", "tools"],
-  ["OS I have worked with", "os"],
-  ["Cloud Platform (Fundamentals)", "cloud"],
-];
-
-// Hand-drawn style annotation used for the Drag / Expand / Collapse hints
-const Annotation = ({ label, className = "", style, textClass, textStyle, svgSize, path, markerId, onClick }) => (
-  <div
-    aria-hidden="true"
-    className={`absolute z-40 hidden md:block pointer-events-none ${className}`}
-    style={style}
+const Technologies = ({ onOpenReference }) => (
+  <Section
+    id="technologies"
+    title="Technologies"
+    intro="What I work with. Select a tool to see where I've used it."
   >
-    <span
-      className={`text-yellow-400 block -rotate-12 text-center ${onClick ? "pointer-events-auto cursor-pointer" : ""} ${textClass}`}
-      style={{ fontFamily: '"Patrick Hand", cursive', ...textStyle }}
-      onClick={onClick}
-    >
-      {label}
-    </span>
-    <svg width={svgSize[0]} height={svgSize[1]} viewBox={`0 0 ${svgSize[0]} ${svgSize[1]}`} className="opacity-80 pointer-events-none">
-      <path
-        d={path}
-        stroke="#FACC15"
-        strokeWidth="3"
-        fill="none"
-        markerEnd={`url(#${markerId})`}
-        style={{ filter: "drop-shadow(0 0 5px rgba(250, 204, 21, 0.5))" }}
-      />
-      <defs>
-        <marker id={markerId} markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-          <polygon points="0 0, 10 3.5, 0 7" fill="#FACC15" />
-        </marker>
-      </defs>
-    </svg>
-  </div>
+    <Toolkit groups={toolGroups} initialTool="Vue 3" onOpenReference={onOpenReference} />
+  </Section>
 );
-
-const Technologies = () => {
-  // The terminal starts collapsed; the visitor expands it on demand
-  const [isCollapsed, setIsCollapsed] = useState(true);
-
-  const terminalData = sectionCategories.map(([title, category]) => ({
-    ...techSections.find((s) => s.title === title),
-    category,
-  }));
-
-  return (
-    <>
-      <div id="technologies" className="bg-white/40 pt-5 pb-0">
-        <div
-          className="w-full py-12 text-white"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at top right, #f9731699, #7c2d1299, #112240CC)",
-          }}
-        >
-          <div className="max-w-[1240px] mx-auto">
-            <div className="text-center mb-16 px-4">
-              <h2 className="text-4xl md:text-5xl font-bold inline-block border-b-4 border-cyan-400 pb-2">
-                TECHNOLOGIES
-              </h2>
-            </div>
-
-            <div className="px-4">
-              <div className="relative max-w-[900px] mx-auto">
-                {/* Drag Indicator */}
-                <Annotation
-                  label="Drag"
-                  style={{ top: "-105px", right: "0px" }}
-                  textClass="text-4xl mb-2"
-                  textStyle={{ marginLeft: "60px", transform: "translate(30px, 60px)" }}
-                  svgSize={[150, 100]}
-                  path="M 120 10 Q 80 10 20 80"
-                  markerId="arrowhead"
-                />
-
-                {isCollapsed ? (
-                  /* Expand Indicator (collapsed state) - larger, points at the yellow button */
-                  <Annotation
-                    label="Click to expand"
-                    style={{ top: "-150px", left: "-40px" }}
-                    textClass="text-5xl mb-1 whitespace-nowrap"
-                    textStyle={{ transform: "translate(-10px, 10px)" }}
-                    svgSize={[140, 120]}
-                    path="M 20 15 Q 80 40 87 108"
-                    markerId="arrowhead-expand"
-                    onClick={() => setIsCollapsed(false)}
-                  />
-                ) : (
-                  /* Collapse Indicator (expanded state) */
-                  <Annotation
-                    label="Collapse"
-                    style={{ top: "-110px", left: "-5px" }}
-                    textClass="text-3xl mb-1"
-                    textStyle={{ transform: "translate(-10px, 10px)" }}
-                    svgSize={[100, 90]}
-                    path="M 10 20 Q 45 30 52 80"
-                    markerId="arrowhead-collapse"
-                    onClick={() => setIsCollapsed(true)}
-                  />
-                )}
-
-                <TerminalProficiency
-                  title="Terminal"
-                  isCollapsed={isCollapsed}
-                  onToggleCollapse={() => setIsCollapsed((c) => !c)}
-                  bgColors={{
-                    proficient: "text-green-400 drop-shadow-[0_0_5px_rgba(74,222,128,0.9)]",
-                    experience: "text-blue-400 drop-shadow-[0_0_5px_rgba(96,165,250,0.9)]",
-                    framework: "text-purple-400 drop-shadow-[0_0_5px_rgba(192,132,252,0.9)]",
-                    data: "text-pink-400 drop-shadow-[0_0_5px_rgba(244,114,182,0.9)]",
-                    ai: "text-amber-300 drop-shadow-[0_0_5px_rgba(252,211,77,0.9)]",
-                    tools: "text-orange-400 drop-shadow-[0_0_5px_rgba(251,146,60,0.9)]",
-                    os: "text-yellow-400 drop-shadow-[0_0_5px_rgba(250,204,21,0.9)]",
-                    cloud: "text-cyan-400 drop-shadow-[0_0_5px_rgba(34,211,238,0.9)]",
-                  }}
-                  data={terminalData}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
-  );
-};
 
 export default Technologies;

@@ -15,7 +15,8 @@ const ExperienceCard = ({ experience, onSelect, isHead = false, branchColor }) =
 
   return (
     <div
-      className="relative w-full p-6 bg-gray-900/40 backdrop-blur-md border border-slate-700 rounded-lg shadow-xl cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:border-cyan-500/50 group"
+      id={experience.id}
+      className="relative w-full p-6 bg-gray-900/40 backdrop-blur-md border border-slate-700 rounded-lg shadow-xl cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:border-cyan-500/50 group scroll-mt-28 target:border-cyan-400 target:ring-2 target:ring-cyan-400"
     >
       {/* Status Tag (Absolute Top Right) */}
       <div className={`absolute top-0 right-0 px-3 py-1 text-xs font-mono font-bold rounded-bl-lg border-b border-l border-slate-700 ${isActive ? 'text-green-400 bg-green-900/20' : 'text-blue-400 bg-blue-900/20'}`}>

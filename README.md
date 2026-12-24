@@ -36,7 +36,7 @@ A timeline drawn as a real `git log --graph`. Each role is a "commit" card with 
 | ![CourseNotes on the phone](docs/screenshots/showcase-phone.jpg) | ![GTMAgent on the laptop](docs/screenshots/showcase-laptop.jpg) | ![The Tipping Point in the Quest 3 cast window](docs/screenshots/showcase-xr.jpg) |
 
 ### Technologies
-A terminal that lists skills in groups with `ls -l`. It starts **collapsed**: use the **click to expand** button at the bottom (or the yellow window button, or anywhere in the terminal), then click any entry to see a proficiency bar and description. On desktop the window can be dragged by its title bar and snaps back when released.
+Tools grouped by type, each with its logo. Select one to see what I use it for and which jobs or projects I've used it in.
 
 ![Technologies section](docs/screenshots/technologies.jpg)
 
@@ -67,7 +67,6 @@ A footer closes the page with LinkedIn, GitHub, the CV and a back-to-top link.
 | Build tool / dev server | [Vite](https://vite.dev/) |
 | Styling | [Tailwind CSS 3](https://tailwindcss.com/) |
 | Icons | [React Icons](https://react-icons.github.io/react-icons/) |
-| Draggable windows | [react-draggable](https://www.npmjs.com/package/react-draggable) |
 | Detail windows | [react-modal](https://www.npmjs.com/package/react-modal) |
 
 **Images:** site images are WebP, sized for how large they appear on screen, and load lazily below the first screen.
@@ -109,7 +108,7 @@ All site content lives in data arrays at the top of each component, so most upda
 | Work experience | `experienceData` in [`src/components/Experience.jsx`](src/components/Experience.jsx). Give each role a `branch` (`main` or a `feature/…` name); its lane, fork and merge in the graph are worked out automatically by [`src/components/gitgraph/buildGraph.js`](src/components/gitgraph/buildGraph.js) |
 | Projects and project filters | `projectData` and `categories` in [`src/components/Projects.jsx`](src/components/Projects.jsx) |
 | Featured showcase | Add a `showcase` block to a project in `projectData` (format documented at the top of the file); device frames are in [`src/components/showcase/`](src/components/showcase) |
-| Technologies | `techSections` in [`src/components/Technologies.jsx`](src/components/Technologies.jsx) |
+| Technologies | `toolGroups` in [`src/components/Technologies.jsx`](src/components/Technologies.jsx) |
 | Photography links | `photographyData` in [`src/components/Photography.jsx`](src/components/Photography.jsx) |
 | Bio and contact form | [`src/components/Contact.jsx`](src/components/Contact.jsx) |
 | Downloadable resume | Replace [`public/Resume.pdf`](public/Resume.pdf) (keep the file name) |

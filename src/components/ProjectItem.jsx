@@ -5,11 +5,12 @@ const STATUS = {
   "ongoing": { label: "Ongoing", dot: "bg-green-400", text: "text-green-300" },
 };
 
-const ProjectItem = ({ title, img, tech, category, period, status, onSelect, onShowFeatured }) => {
+const ProjectItem = ({ id, title, img, tech, category, period, status, onSelect, onShowFeatured }) => {
   const state = STATUS[status];
   return (
     <div
-      className="group relative w-full bg-[#0f111a]/90 backdrop-blur-md rounded-lg shadow-xl shadow-gray-900 border border-gray-800 overflow-hidden cursor-pointer transition-all duration-300 hover:border-cyan-500/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] flex flex-col"
+      id={id}
+      className="group relative w-full bg-[#0f111a]/90 backdrop-blur-md rounded-lg shadow-xl shadow-gray-900 border border-gray-800 overflow-hidden cursor-pointer transition-all duration-300 hover:border-cyan-500/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] flex flex-col scroll-mt-28 target:border-cyan-400 target:ring-2 target:ring-cyan-400"
     >
       {/* Terminal Header */}
       <div className="bg-[#1a1b26] px-4 py-2 flex items-center justify-between border-b border-gray-800 group-hover:bg-[#1f2937] transition-colors">
