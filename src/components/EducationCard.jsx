@@ -19,9 +19,6 @@ const AchievementIcon = ({ icon }) => {
 };
 
 const EducationCard = ({ data, onOpenModal, isFirst, isLast }) => {
-  // The 'View Details' button will now show if either detailed achievements OR courses exist.
-  const hasDetails = (data.detailedAchievements && data.detailedAchievements.length > 0) || (data.courses && data.courses.length > 0);
-
   // Dynamic classes for seamless joining
   const borderClasses = `border border-slate-600 ${!isFirst ? 'lg:-ml-[1px] -mt-[1px] lg:mt-0' : ''}`;
   const roundedClasses = `rounded-none ${isFirst ? 'rounded-t-2xl lg:rounded-tr-none lg:rounded-l-2xl' : ''} ${isLast ? 'rounded-b-2xl lg:rounded-bl-none lg:rounded-r-2xl' : ''}`;
@@ -40,7 +37,7 @@ const EducationCard = ({ data, onOpenModal, isFirst, isLast }) => {
         <h3 className="text-2xl font-bold text-white leading-tight min-h-[64px] flex items-end">{data.degree}</h3>
         <p className="text-base text-gray-200 mt-3 font-medium">{data.university}</p>
         <p className="text-sm text-cyan-400 font-bold mt-4 tracking-wide flex items-center gap-2">
-          <FaRegClock /> {data.dates}
+          <FaRegClock /> {data.dates.replace(" - ", " – ")}
         </p>
       </div>
 
@@ -64,16 +61,14 @@ const EducationCard = ({ data, onOpenModal, isFirst, isLast }) => {
       </div>
 
       {/* Footer / Button Section */}
-      {hasDetails && (
-        <div className="mt-8 pt-4">
-          <button
-            onClick={onOpenModal}
-            className="border border-cyan-400 text-cyan-400 px-6 py-2 rounded hover:bg-cyan-400 hover:text-black transition-colors duration-300 font-bold text-sm tracking-wide uppercase"
-          >
-            View Details
-          </button>
-        </div>
-      )}
+      <div className="mt-8 pt-4">
+        <button
+          onClick={onOpenModal}
+          className="border border-cyan-400 text-cyan-400 px-6 py-2 rounded hover:bg-cyan-400 hover:text-black transition-colors duration-300 font-bold text-sm tracking-wide uppercase"
+        >
+          View Details
+        </button>
+      </div>
     </div>
   );
 };
