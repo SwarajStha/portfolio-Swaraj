@@ -5,36 +5,25 @@ const STATUS = {
   "ongoing": { label: "Ongoing", dot: "bg-green-400", text: "text-green-300" },
 };
 
-const ProjectItem = ({ id, title, img, tech, category, period, status, onSelect, onShowFeatured }) => {
+const ProjectItem = ({ id, title, img, tech, categories, period, status, onSelect, onShowFeatured }) => {
   const state = STATUS[status];
   return (
     <div
       id={id}
       className="group relative w-full bg-[#0f111a]/90 backdrop-blur-md rounded-lg shadow-xl shadow-gray-900 border border-gray-800 overflow-hidden cursor-pointer transition-all duration-300 hover:border-cyan-500/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] flex flex-col scroll-mt-28 target:border-cyan-400 target:ring-2 target:ring-cyan-400"
     >
-      {/* Terminal Header */}
-      <div className="bg-[#1a1b26] px-4 py-2 flex items-center justify-between border-b border-gray-800 group-hover:bg-[#1f2937] transition-colors">
-        <div className="flex gap-2 items-center text-xs font-mono">
-          <span className="text-purple-400">drwxr-xr-x</span>
-          <span className="text-gray-400">swaraj</span>
-          <span className="text-blue-400">4096</span>
-          <span className="text-gray-400">{(Array.isArray(category) ? category.join('/') : category) || 'misc'}</span>
-        </div>
+      <div className="flex min-h-[42px] items-center justify-between gap-3 border-b border-gray-800 bg-[#1a1b26] px-4 py-2 transition-colors group-hover:bg-[#1f2937]">
+        <span className="text-sm text-gray-300">{categories.join(" · ")}</span>
         {onShowFeatured && (
           <button
             type="button"
             onClick={onShowFeatured}
             title="Show in the featured showcase"
-            className="relative z-10 ml-auto mr-3 rounded border border-yellow-400/40 bg-yellow-400/10 px-2 py-0.5 font-mono text-[11px] text-yellow-300 transition-colors hover:bg-yellow-400/20"
+            className="relative z-10 rounded border border-yellow-400/40 bg-yellow-400/10 px-2 py-0.5 text-xs text-yellow-300 transition-colors hover:bg-yellow-400/20"
           >
-            ★ featured ↑
+            ★ Featured ↑
           </button>
         )}
-        <div className="flex gap-1.5 opacity-60 group-hover:opacity-100 transition-opacity">
-          <div className="w-2.5 h-2.5 rounded-full bg-red-500"></div>
-          <div className="w-2.5 h-2.5 rounded-full bg-yellow-500"></div>
-          <div className="w-2.5 h-2.5 rounded-full bg-green-500"></div>
-        </div>
       </div>
 
       {/* Main Content (Image & Overlay) */}
@@ -51,8 +40,8 @@ const ProjectItem = ({ id, title, img, tech, category, period, status, onSelect,
 
         {/* Center Prompt on Hover */}
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <span className="bg-black/70 backdrop-blur-sm text-cyan-400 font-mono px-4 py-2 rounded border border-cyan-500/30 shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform">
-            code {title.replace(/\s+/g, '-').toLowerCase()} .
+          <span className="bg-black/70 backdrop-blur-sm text-cyan-400 px-4 py-2 rounded border border-cyan-500/30 shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform">
+            View project
           </span>
         </div>
       </div>

@@ -624,6 +624,17 @@ Built when online learning became the norm, this "Online Class Face-Tracker" act
   },
 ];
 
+const CATEGORY_LABELS = {
+  ai: "AI",
+  web: "Web",
+  mobile: "Mobile",
+  xr: "XR",
+  data: "Data",
+  desktop: "Desktop",
+};
+
+const categoriesOf = (project) => [project.category].flat();
+
 const publishedProjects = projectData.filter((p) => !p.draft);
 
 const Projects = ({ activeCategory, onCategoryChange }) => {
@@ -658,11 +669,8 @@ const Projects = ({ activeCategory, onCategoryChange }) => {
   // Grid: every project (featured ones too, marked with a badge)
   const otherProjects = publishedProjects.filter(project => {
     if (activeCategory === 'all') return true;
-    const cats = Array.isArray(project.category) ? project.category : [project.category];
-    return cats.includes(activeCategory);
+    return categoriesOf(project).includes(activeCategory);
   });
-
-  const categories = ['all', 'ai', 'web', 'mobile', 'xr', 'data', 'desktop'];
 
   return (
     <>
@@ -686,7 +694,7 @@ const Projects = ({ activeCategory, onCategoryChange }) => {
           <span className="text-green-400 font-bold">swaraj@portfolio:~/projects$</span>
           <span className="text-gray-300">ls</span>
 
-          {categories.map(cat => (
+          {Object.entries({ all: "All", ...CATEGORY_LABELS }).map(([cat, label]) => (
             <button
               key={cat}
               type="button"
@@ -697,7 +705,7 @@ const Projects = ({ activeCategory, onCategoryChange }) => {
                 : "text-gray-300 hover:text-white hover:bg-white/5"
                 }`}
             >
-              --{cat}
+              {label}
             </button>
           ))}
         </div>
@@ -710,7 +718,7 @@ const Projects = ({ activeCategory, onCategoryChange }) => {
               title={project.title}
               img={project.img}
               tech={project.tech} // Pass tech for metadata
-              category={project.category}
+              categories={categoriesOf(project).map((cat) => CATEGORY_LABELS[cat])}
               period={project.period}
               status={project.status}
               onSelect={() => handleOpenModal(project)}
@@ -719,8 +727,8 @@ const Projects = ({ activeCategory, onCategoryChange }) => {
           ))}
 
           {otherProjects.length === 0 && (
-            <div className="col-span-full text-center py-20 text-gray-400 font-mono">
-              Directory is empty. No projects found for this category.
+            <div className="col-span-full text-center py-20 text-gray-400">
+              No projects in this category.
             </div>
           )}
         </div>
