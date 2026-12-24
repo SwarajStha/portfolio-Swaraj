@@ -6,7 +6,7 @@ const Toolkit = ({ groups, initialTool, onOpenReference }) => {
   const selected = groups.flatMap((group) => group.tools).find((tool) => tool.name === selectedName);
 
   return (
-    <div className="overflow-clip rounded-lg border border-gray-800 bg-[#0f111a]/90 shadow-2xl backdrop-blur-md">
+    <div className="overflow-clip rounded-lg border border-slate-700 bg-gray-900/40 shadow-2xl backdrop-blur-md">
       <div className="flex items-center gap-2 border-b border-gray-800 bg-[#1a1b26] px-4 py-3">
         <span className="h-3 w-3 rounded-full bg-[#ff5f56]" />
         <span className="h-3 w-3 rounded-full bg-[#ffbd2e]" />

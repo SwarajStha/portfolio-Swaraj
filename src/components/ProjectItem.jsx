@@ -1,6 +1,6 @@
 // Status shown in the card footer: real project state, never a build badge
 const STATUS = {
-  "complete": { label: "Complete", dot: "bg-cyan-400", text: "text-cyan-300" },
+  "complete": { label: "Complete", dot: "bg-gray-400", text: "text-gray-300" },
   "in-progress": { label: "In progress", dot: "bg-amber-400", text: "text-amber-300" },
   "ongoing": { label: "Ongoing", dot: "bg-green-400", text: "text-green-300" },
 };
@@ -10,7 +10,7 @@ const ProjectItem = ({ id, title, img, tech, categories, period, status, onSelec
   return (
     <div
       id={id}
-      className="group relative w-full bg-[#0f111a]/90 backdrop-blur-md rounded-lg shadow-xl shadow-gray-900 border border-gray-800 overflow-hidden cursor-pointer transition-all duration-300 hover:border-cyan-500/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] flex flex-col scroll-mt-28 target:border-cyan-400 target:ring-2 target:ring-cyan-400"
+      className="group relative w-full bg-gray-900/40 backdrop-blur-md rounded-lg shadow-xl shadow-gray-900 border border-slate-700 overflow-hidden cursor-pointer transition-all duration-300 hover:border-cyan-500/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] flex flex-col scroll-mt-28 target:border-cyan-400 target:ring-2 target:ring-cyan-400"
     >
       <div className="flex min-h-[42px] items-center justify-between gap-3 border-b border-gray-800 bg-[#1a1b26] px-4 py-2 transition-colors group-hover:bg-[#1f2937]">
         <span className="text-sm text-gray-300">{categories.join(" · ")}</span>
@@ -49,7 +49,7 @@ const ProjectItem = ({ id, title, img, tech, categories, period, status, onSelec
       {/* Info Footer */}
       <div className="p-4 flex-1 flex flex-col justify-between">
         <div>
-          <h3 className="text-lg md:text-xl font-bold text-gray-200 group-hover:text-cyan-400 transition-colors font-mono mb-2">
+          <h3 className="text-lg md:text-xl font-bold text-gray-200 group-hover:text-cyan-400 transition-colors mb-2">
             {/* Stretched over the whole card, so the card opens from anywhere */}
             <button type="button" onClick={onSelect} className="block w-full truncate text-left outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-cyan-400">
               {title}
@@ -66,7 +66,7 @@ const ProjectItem = ({ id, title, img, tech, categories, period, status, onSelec
         </div>
 
         {(period || state) && (
-          <div className="pt-3 border-t border-gray-800 flex justify-between items-center gap-3 text-xs font-mono">
+          <div className="pt-3 border-t border-gray-800 flex justify-between items-center gap-3 text-xs">
             <span className="text-gray-300">{period}</span>
             {state && (
               <span className={`flex items-center gap-1.5 ${state.text}`}>

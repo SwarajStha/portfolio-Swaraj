@@ -9,7 +9,7 @@ const ExperienceCard = ({ experience, onSelect, branchColor }) => (
       <DateLine dates={experience.year} />
     </div>
 
-    <h3 className="text-xl font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors font-mono">
+    <h3 className="text-xl font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors">
       {/* Stretched over the whole card, so the card opens from anywhere */}
       <button type="button" onClick={onSelect} className="text-left outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-cyan-400">
         {experience.title}

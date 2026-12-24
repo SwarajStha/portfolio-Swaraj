@@ -701,8 +701,8 @@ const Projects = ({ activeCategory, onCategoryChange }) => {
               aria-pressed={activeCategory === cat}
               onClick={() => onCategoryChange(cat)}
               className={`relative px-3 py-1 rounded transition-all duration-200 after:absolute after:inset-x-0 after:-inset-y-2 ${activeCategory === cat
-                ? "bg-blue-500/20 text-cyan-400 border border-cyan-500/50 shadow-[0_0_10px_rgba(34,211,238,0.3)]"
-                : "text-gray-300 hover:text-white hover:bg-white/5"
+                ? "border border-cyan-400 bg-cyan-400/10 text-cyan-300"
+                : "border border-transparent text-gray-300 hover:text-white hover:bg-white/5"
                 }`}
             >
               {label}

@@ -92,7 +92,7 @@ const FeaturedShowcase = ({ projects, activeId, onSelect, onOpen }) => {
                 tabIndex={selected ? 0 : -1}
                 onClick={() => selectTab(i)}
                 className={`relative flex items-center gap-2 rounded px-3 py-1.5 transition-all duration-200 after:absolute after:inset-x-0 after:-inset-y-1.5 ${selected
-                  ? "border border-cyan-500/50 bg-blue-500/20 text-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.3)]"
+                  ? "border border-cyan-400 bg-cyan-400/10 text-cyan-300"
                   : "border border-transparent text-gray-300 hover:bg-white/5 hover:text-white"
                   }`}
               >

@@ -24,11 +24,11 @@ export const formatMonth = (value) => {
 
 export const BRANCH_COLORS = {
   main: "#e5e7eb",
-  "feature/smu-academic": "#22d3ee",
+  "feature/smu-academic": "#60a5fa",
   "feature/smu-residence": "#f472b6",
   "feature/smu-research": "#fbbf24",
 };
-const FALLBACK_COLORS = ["#a78bfa", "#34d399", "#fb923c", "#60a5fa"];
+const FALLBACK_COLORS = ["#a78bfa", "#34d399", "#fb923c", "#a3e635"];
 
 export const buildGraph = (experiences, mainBranch = "main") => {
   // 1. Commit rows

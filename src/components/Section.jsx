@@ -11,7 +11,7 @@ const Section = ({ id, title, intro, children }) => (
       >
         {title}
       </h2>
-      <p className="mx-auto mt-4 max-w-[40rem] text-gray-300">{intro}</p>
+      <p className="mx-auto mt-4 max-w-[40rem] text-gray-300 text-balance">{intro}</p>
     </div>
     {children}
   </section>
