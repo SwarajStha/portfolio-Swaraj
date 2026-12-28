@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ProjectItem from "./ProjectItem";
 import ProjectEditorModal from "./ProjectEditorModal";
 import FeaturedShowcase from "./showcase/FeaturedShowcase";
@@ -19,9 +19,13 @@ import Section from "./Section";
 // Every project also has (shown in the grid card's footer; keep them factual):
 //   period: when the work happened, e.g. "May – Jul 2026" or "Since Jan 2024"
 //   status: "complete" | "in-progress" | "ongoing"
+//
+// `slug` is the project's direct link, e.g. /#projects/coursenotes. CVs that
+// are already sent out use these links, so don't change one.
 const projectData = [
   {
     id: "proj1",
+    slug: "coursenotes",
     period: "Since Jun 2025",
     status: "in-progress",
     title: "CourseNotes",
@@ -100,6 +104,7 @@ Built on the Android Jetpack architecture components.
   },
   {
     id: "proj_virtually_done",
+    slug: "the-tipping-point",
     period: "Since Oct 2026",
     status: "in-progress",
     title: "The Tipping Point: VR Climate Dilemma",
@@ -182,6 +187,7 @@ I led the Unity development as the lead developer, owning the main scene and the
   },
   {
     id: "proj_gtmagent",
+    slug: "gtmagent",
     period: "May – Jul 2026",
     status: "complete",
     title: "GTMAgent: AI Lead-Generation Pipeline",
@@ -260,6 +266,7 @@ The LLM only extracts and drafts; embeddings, rules and a trained ranker keep ev
   },
   {
     id: "proj_kplanar",
+    slug: "k-planar",
     period: "Nov 2025",
     status: "complete",
     title: "K-Planar Graph Minimizer",
@@ -304,6 +311,7 @@ The project aims to integrate Reinforcement Learning (RL) models to optimize nod
   },
   {
     id: "proj_invest_ai",
+    slug: "investing-with-ai",
     period: "Oct 2025 – Feb 2026",
     status: "complete",
     title: "Investing with AI (using Qwen3)",
@@ -476,6 +484,7 @@ The framework establishes foundation for advanced quantitative finance research:
   },
   {
     id: "proj5",
+    slug: "promptist",
     period: "Jan 2026",
     status: "complete",
     title: "PROMPTIST Reproduction",
@@ -554,6 +563,7 @@ The framework establishes foundation for advanced quantitative finance research:
   },
   {
     id: "proj2",
+    slug: "face-tracker",
     period: "Feb 2022",
     status: "complete",
     title: "Online Class Face-Tracker",
@@ -594,6 +604,7 @@ Built when online learning became the norm, this "Online Class Face-Tracker" act
   },
   {
     id: "proj3",
+    slug: "portfolio",
     period: "Since Jan 2024",
     status: "ongoing",
     title: "Personal Portfolio",
@@ -637,9 +648,13 @@ const categoriesOf = (project) => [project.category].flat();
 
 const publishedProjects = projectData.filter((p) => !p.draft);
 
+const linkTo = (project) => `#projects/${project.slug}`;
+
+const projectFromAddress = () =>
+  publishedProjects.find((project) => linkTo(project) === window.location.hash) ?? null;
+
 const Projects = ({ activeCategory, onCategoryChange }) => {
-  const [modalIsOpen, setModalIsOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(projectFromAddress);
   const showcaseRef = useRef(null);
 
   // Projects with a `showcase` block, in switcher order
@@ -656,14 +671,28 @@ const Projects = ({ activeCategory, onCategoryChange }) => {
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" });
   };
 
+  useEffect(() => {
+    const linkedProject = projectFromAddress();
+    if (linkedProject) document.getElementById(linkedProject.id)?.scrollIntoView({ behavior: "instant" });
+
+    const showProjectFromAddress = () => setSelectedProject(projectFromAddress());
+    window.addEventListener("hashchange", showProjectFromAddress);
+    return () => window.removeEventListener("hashchange", showProjectFromAddress);
+  }, []);
+
   const handleOpenModal = (project) => {
+    window.history.pushState({ openedOnPage: true }, "", linkTo(project));
     setSelectedProject(project);
-    setModalIsOpen(true);
   };
 
   const handleCloseModal = () => {
-    setModalIsOpen(false);
     setSelectedProject(null);
+    // Going back is only safe if the visitor opened the project here; from a direct link it would leave the site
+    if (window.history.state?.openedOnPage) {
+      window.history.back();
+    } else {
+      window.history.replaceState(null, "", "#projects");
+    }
   };
 
   // Grid: every project (featured ones too, marked with a badge)
@@ -736,7 +765,7 @@ const Projects = ({ activeCategory, onCategoryChange }) => {
 
       <ProjectEditorModal
         project={selectedProject}
-        isOpen={modalIsOpen}
+        isOpen={selectedProject !== null}
         onRequestClose={handleCloseModal}
       />
     </>

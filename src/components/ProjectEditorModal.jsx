@@ -16,7 +16,7 @@ const customStyles = {
         padding: '0',
         maxWidth: '95vw',
         maxHeight: '95vh',
-        width: '85vw', // Wider for better code view
+        width: 'max(85vw, min(95vw, 40rem))', // Wider for better code view
         height: '85vh', // Taller as requested
         overflow: 'hidden', // Internal scrolling managed by editor area
         boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
@@ -81,7 +81,7 @@ const ProjectEditorModal = ({ project, isOpen, onRequestClose }) => {
                 <div className="flex flex-1 overflow-hidden">
 
                     {/* Activity Bar (Far Left) */}
-                    <div className="w-12 bg-[#333333] flex flex-col items-center py-2 gap-4 text-gray-500 border-r border-[#252526]">
+                    <div className="hidden md:flex w-12 bg-[#333333] flex-col items-center py-2 gap-4 text-gray-500 border-r border-[#252526]">
                         <FaFileCode className="text-white text-xl cursor-pointer" title="Explorer" />
                         <FaSearch className="hover:text-white text-xl cursor-pointer" />
                         <FaCodeBranch className="hover:text-white text-xl cursor-pointer" />
@@ -110,7 +110,7 @@ const ProjectEditorModal = ({ project, isOpen, onRequestClose }) => {
                     </div>
 
                     {/* Editor Area */}
-                    <div className="flex-1 flex flex-col bg-[#1e1e1e]">
+                    <div className="flex-1 min-w-0 flex flex-col bg-[#1e1e1e]">
                         {/* Tabs */}
                         <div className="flex bg-[#252526] h-9">
                             <div className="bg-[#1e1e1e] text-white px-3 py-2 text-xs border-t-2 border-blue-500 flex items-center gap-2 min-w-[120px]">
@@ -127,11 +127,11 @@ const ProjectEditorModal = ({ project, isOpen, onRequestClose }) => {
                         </div>
 
                         {/* Editor Content (Markdown Preview Style) */}
-                        <div className="flex-1 overflow-y-auto p-8 font-mono">
+                        <div className="flex-1 overflow-y-auto p-4 md:p-8 font-mono break-words">
                             <div className="max-w-3xl mx-auto space-y-6">
                                 {/* H1 Title */}
                                 <div>
-                                    <h2 className="text-3xl font-bold text-blue-400 mb-2"># {project.title}</h2>
+                                    <h2 className="text-2xl md:text-3xl font-bold text-blue-400 mb-2"># {project.title}</h2>
                                     <div className="h-0.5 w-full bg-gray-700"></div>
                                 </div>
 
@@ -153,7 +153,7 @@ const ProjectEditorModal = ({ project, isOpen, onRequestClose }) => {
 
                                         if (project.layout === "portrait-4") {
                                             return (
-                                                <div className="grid grid-cols-4 gap-2 h-96">
+                                                <div className="grid grid-cols-2 grid-rows-2 md:grid-cols-4 md:grid-rows-1 gap-2 h-[32rem] md:h-96">
                                                     {images.slice(0, 4).map((img, idx) => (
                                                         <div key={idx} className="relative group overflow-hidden h-full">
                                                             <img
@@ -292,8 +292,8 @@ const ProjectEditorModal = ({ project, isOpen, onRequestClose }) => {
                                             const parts = line.split('**:');
                                             if (parts.length > 1) {
                                                 return (
-                                                    <div key={index} className="ml-4 flex gap-2">
-                                                        <span className="text-purple-300 min-w-fit">{parts[0].replace('- **', '')}:</span>
+                                                    <div key={index} className="ml-4 flex flex-col lg:flex-row lg:gap-2">
+                                                        <span className="text-purple-300 lg:min-w-fit">{parts[0].replace('- **', '')}:</span>
                                                         <span className="text-[#ce9178]">{parseContent(parts.slice(1).join('**:'))}</span>
                                                     </div>
                                                 );
