@@ -28,6 +28,7 @@ A timeline drawn as a real `git log --graph`. Each role is a "commit" card with 
 - **Project grid:** filter it by All, AI, Web, Mobile, XR, Data or Desktop. A project can belong to more than one filter. Featured projects carry a **★ Featured** badge that jumps to them in the showcase.
 - **Project cards** show when the work happened and its real status (Complete, In progress, Ongoing).
 - **Project details:** clicking a project opens a VS Code-style window with a README-style write-up, screenshots and links.
+- **Direct links:** every project has its own address, such as [`/#projects/coursenotes`](https://swarajshrestha.tech/#projects/coursenotes), which opens its details straight away. Opening a project puts its link in the address bar.
 
 ![Projects section](docs/screenshots/projects.jpg)
 
@@ -108,6 +109,7 @@ All site content lives in data arrays at the top of each component, so most upda
 | Education and coursework | `educationData` in [`src/components/Education.jsx`](src/components/Education.jsx) |
 | Work experience | `experienceData` in [`src/components/Experience.jsx`](src/components/Experience.jsx). Give each role a `branch` (`main` or a `feature/…` name); its lane, fork and merge in the graph are worked out automatically by [`src/components/gitgraph/buildGraph.js`](src/components/gitgraph/buildGraph.js) |
 | Projects and project filters | `projectData` and `CATEGORY_LABELS` in [`src/components/Projects.jsx`](src/components/Projects.jsx) |
+| Project links | `slug` on each project in `projectData`; give new projects one, and don't change existing ones, because CVs link to them |
 | Featured showcase | Add a `showcase` block to a project in `projectData` (format documented at the top of the file); device frames are in [`src/components/showcase/`](src/components/showcase) |
 | Technologies | `toolGroups` in [`src/components/toolGroups.js`](src/components/toolGroups.js) |
 | Photography links | `photographyData` in [`src/components/Photography.jsx`](src/components/Photography.jsx) |
